@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFA Level I — тренажёр</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CFA L1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e9eaec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#101114,#ecedef);--mute:light-dark(#5a5e66,#9aa0a8);--line:light-dark(#d2d4d8,#2e3135);--acc:#ff4f00;--accs:light-dark(#fff0e8,#3a1d10);--ok:light-dark(#0e7a55,#45d39b);--oks:light-dark(#e3f5ec,#123326);--bad:light-dark(#cc2a1d,#ff7466);--bads:light-dark(#fde8e6,#3a1714);--shade:light-dark(#f1f2f4,#25282c);--fs:17px;--k:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=paper]{color-scheme:light;--bg:#efe6d3;--card:#fbf6ea;--ink:#2a2116;--mute:#6c604d;--line:#d9cbae;--shade:#efe4cc;--accs:#fbe4d2;--oks:#e2eedb;--bads:#f7dfd6;--hero:#2c241a}
+:root[data-theme=midnight]{color-scheme:dark;--bg:#0b1120;--card:#141c30;--ink:#e6eaf5;--mute:#97a1ba;--line:#27324c;--shade:#1b2541;--accs:#35210f;--oks:#10302a;--bads:#3a1a1f;--hero:#050914}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#top{padding-top:calc(10px + env(safe-area-inset-top))}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#lock form{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
+#lock .lg{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block}
+#lock h1{font-size:21px;margin:0 0 4px}#lock p{color:var(--mute);margin:0 0 18px;font-size:15px}
+#lock input{width:100%;font:inherit;font-size:18px;letter-spacing:.06em;text-align:center;padding:13px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
+#lock input:focus{border-color:var(--acc)}
+#lock button{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+#lock button:disabled{opacity:.6}
+#lock .er{color:var(--bad);min-height:22px;margin:10px 0 0;font-size:14.5px}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:56px;border-bottom:1px solid var(--line)}
+#top .t{flex:1;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ib:active{background:var(--line)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.on svg{fill:var(--acc);stroke:var(--acc)}
+#main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:11.5px;color:var(--mute);position:relative}
+#nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--ink)}#nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--acc);border-radius:0 0 3px 3px}
+#nav .bd{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:10.5px;border-radius:9px;padding:0 5px;line-height:16px}
+body.quiz #nav{display:none}
+</style>
+<div id="lock" hidden><form autocomplete="off">
+<img class="lg" src="icon-192.png" alt="">
+<h1>CFA Level I</h1><p>Введите пароль. Телефон запомнит его, и больше спрашивать не будет.</p>
+<input id="lockpw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль">
+<button type="submit">Открыть</button><div class="er" role="alert"></div>
+</form></div>
+<header id="top"><div class="t">CFA Level I</div></header>
+<main id="main"><p style="color:var(--mute)">Загрузка…</p></main>
+<nav id="nav">
+<button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Главная</button>
+<button data-tab="exam"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Экзамен</button>
+<button data-tab="mist"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>Ошибки</button>
+<button data-tab="notes"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-1 .2V20a2 2 0 0 1 2-2h4z"/></svg>Конспекты</button>
+<button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Статистика</button>
+</nav>
+
+<style>
+.hero{background:var(--hero,#101114);color:#fff;border-radius:20px;padding:20px 18px 18px;margin:0 0 16px;position:relative;overflow:hidden}
+.hero h1{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.hero p{margin:4px 0 0;color:#b7bbc2}
+.gauge{margin:18px 0 6px;height:12px;border-radius:6px;background:#2b2e33;position:relative;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:6px}
+.gauge b{position:absolute;inset:0 auto 0 0;background:#4dd39f;border-radius:6px}
+.gauge s{position:absolute;top:0;bottom:0;left:70%;width:2px;background:#fff;z-index:1}
+.ticks{position:relative;height:18px;font-size:12.5px;color:#9ba0a8}.ticks span{position:absolute;top:0}.ticks span:nth-child(2){left:70%;transform:translateX(-50%);white-space:nowrap}.ticks span:last-child{right:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.nums div{font-size:12.5px;color:#9ba0a8}.nums b{display:block;font-size:24px;color:#fff;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:48px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.d{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.w{flex:1 1 140px}
+.btn:disabled{opacity:.45;cursor:default}
+.sec{margin:22px 0 10px;font-size:20px;font-weight:600}
+.sub{color:var(--mute);font-size:14px}
+.list{display:grid;gap:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:block;width:100%;text-align:left}
+.item .h{display:flex;gap:10px;align-items:baseline}
+.item .h b{font-weight:600;font-size:16.5px;flex:1}
+.item .n{font-size:13px;color:var(--mute);flex:none;font-variant-numeric:tabular-nums}
+.item.off{opacity:.55}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--bad)}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--ok)}
+.tag{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:7px;padding:1px 6px;white-space:nowrap}
+.mods .acts{display:flex;gap:8px;margin-top:12px}
+.mods .acts .btn{min-height:42px;padding:8px 12px;flex:1;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:9px 15px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px 16px;text-align:center;color:var(--mute)}
+/* colour + motion layer */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--hero,#111318);padding:18px;border-radius:24px}
+.ring{position:relative;width:132px;height:132px}.ring svg{width:100%;height:100%;display:block}
+.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rc b{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}.rc span{font-size:12px;color:#9ba0a8}
+.hs{display:grid;gap:6px;font-size:14px;color:#aeb3ba}.hs b{color:#fff;font-size:20px;font-weight:600;margin-right:2px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin-top:4px}.lg i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px}
+@keyframes arcin{from{stroke-dasharray:0 var(--c)}}
+.arc{animation:arcin 1.1s cubic-bezier(.3,.7,.2,1) both .15s}
+.qa .btn svg,.btn.ex svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.qa .btn.p svg{fill:#fff;stroke:none}
+.btn.ex{background:color-mix(in srgb,#2563eb 12%,var(--card));border-color:color-mix(in srgb,#2563eb 30%,var(--line));color:light-dark(#1d4ed8,#93b4ff)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:150px;padding:12px 12px 14px;border-radius:20px;background:color-mix(in srgb,var(--c) 13%,var(--card));border:1px solid color-mix(in srgb,var(--c) 26%,transparent);overflow:hidden;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.tile .art{width:58px;height:58px;color:var(--c);margin-bottom:auto}
+.tile b{font-size:15px;font-weight:600;line-height:1.2;color:light-dark(color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 45%,#fff))}
+.tile .sub{font-size:12.5px}
+.tile .tb{display:block;width:100%;height:5px;border-radius:3px;background:color-mix(in srgb,var(--c) 18%,transparent);position:relative;overflow:hidden;margin-top:4px}
+.tile .tb i,.tile .tb b{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.tile .tb i{background:color-mix(in srgb,var(--c) 40%,transparent)}.tile .tb b{background:var(--c)}
+.tile:active{transform:scale(.97)}
+.tile.off{opacity:.62}
+.tile.off .art{opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes draw{from{stroke-dashoffset:260}}
+.art.go .dr{stroke-dasharray:260;animation:draw 1.3s ease-out both .25s}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+.art.go .sw{transform-origin:48px 24px;animation:sway 3.5s ease-in-out infinite}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar b,.bar i,.tile .tb i,.tile .tb b{transform-origin:left;animation:grow .9s cubic-bezier(.3,.7,.2,1) both .2s}
+.shead{display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 26%,transparent);border-radius:22px;padding:16px;margin-bottom:14px;animation:rise .45s both}
+.shead .art{width:84px;height:84px;flex:none;color:var(--c)}
+.shead h1{font-size:24px;letter-spacing:-.01em;color:light-dark(color-mix(in srgb,var(--c) 60%,#000),color-mix(in srgb,var(--c) 40%,#fff))}
+.shead p{margin:4px 0 0;color:var(--mute);font-size:14px}.shead p b{color:var(--ink)}
+.subjwrap .tag,.tag.ct{color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.btn.sc,.subjwrap .btn.p{background:var(--c);border-color:var(--c);color:#fff}
+.anim>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+.chip.sch.on{background:var(--c);border-color:var(--c);color:#fff}
+.sec.nh{display:flex;align-items:center;gap:10px}.sec.nh .art{width:34px;height:34px;color:var(--c);flex:none}
+</style>
+
+<style>
+.dots{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.dots::-webkit-scrollbar{display:none}
+.dot{flex:none;width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;scroll-snap-align:center}
+.dot.a{background:var(--line)}.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.cur{outline:2.5px solid var(--acc);outline-offset:1px}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px;font-size:13px;color:var(--mute)}
+.qtext{font-size:var(--fs);line-height:1.55}
+.qtext p,.expl p{margin:0 0 .7em}
+.qtext p.li,.expl p.li,.note p.li{padding-left:1.1em;text-indent:-1.1em}
+.fig{overflow-x:auto;margin:.3em 0 .9em;padding:2px 0}
+.fig img{display:block;border-radius:6px;width:calc(var(--w)*1px*var(--k));max-width:max(100%,calc(var(--w)*.72px*var(--k)));height:auto;cursor:zoom-in}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;font-size:var(--fs);min-height:56px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--bg)}
+.opt .c{flex:1;padding-top:2px}.opt .c p{margin:0}.opt .c .fig{margin:0}
+.opt.sel{border-color:var(--ink)}.opt.sel .l{background:var(--ink);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--bads)}.opt.no .l{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.verdict{border-radius:14px;padding:12px 14px;font-weight:600;margin:6px 0 12px;display:flex;gap:10px;align-items:center}
+.verdict.ok{background:var(--oks);color:var(--ok)}.verdict.no{background:var(--bads);color:var(--bad)}
+.verdict svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.verdict.just svg{animation:pop .4s cubic-bezier(.3,.7,.3,1.4) both}
+.verdict.just{animation:rise .35s both}
+@keyframes bump{40%{transform:scale(1.025)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.ok.just{animation:bump .4s ease-out}.opt.no.just{animation:shake .4s ease-out}
+.opt{transition:transform .12s}.opt:not([disabled]):active{transform:scale(.98)}
+.qbar .btn.bk{flex:0 0 52px;padding:0}.qbar .btn.bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.qmeta .tag.ct{font-weight:700}
+.yr{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:99px;font-variant-numeric:tabular-nums}
+.yr.y27{background:var(--oks);color:var(--ok)}
+.yr.y24{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#8a5300,#fbbf24)}
+.expl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px 6px;font-size:calc(var(--fs) - 1px);line-height:1.55}
+.expl h4{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:600}
+.expl h4 .by{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);margin-left:6px;vertical-align:1px}
+.cx p{margin:0 0 .7em}.cx b{font-weight:700}.cx .warn,.kc{background:color-mix(in srgb,#f59e0b 14%,transparent);border-radius:10px;padding:8px 10px;margin:0 0 .8em;font-size:.95em}
+.oldnote{background:color-mix(in srgb,#f59e0b 14%,transparent);border-radius:12px;padding:9px 12px;font-size:13.5px;margin:10px 0 0}
+.tw{overflow-x:auto;margin:.2em 0 .9em;-webkit-overflow-scrolling:touch}
+table.qt{border-collapse:collapse;font-size:.88em;line-height:1.35;min-width:60%}
+table.qt td,table.qt th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.qt th{background:color-mix(in srgb,var(--mute) 14%,transparent);font-weight:600}
+table.qt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.qt .s{font-weight:600;padding-top:9px}
+p.ind{padding-left:1.4em}
+.opt .cs{color:var(--mute);padding:0 .35em;font-weight:300}
+.los{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding:10px 0;margin-top:6px}
+.qtitle{font-weight:600;font-size:15px;margin:0 0 6px}
+details.th{border-top:1px solid var(--line);margin:0 -14px;padding:0 14px}
+details.th summary{min-height:48px;display:flex;align-items:center;font-weight:600;font-size:15px;color:var(--acc);cursor:pointer;list-style:none}
+details.th summary::-webkit-details-marker{display:none}
+details.th summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
+details.th[open] summary::after{transform:rotate(-135deg)}
+details.th[open]{padding-bottom:8px}
+.qbar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding:22px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.qbar .btn{flex:1}
+#timer{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;padding:0 4px}
+#timer.low{color:var(--bad)}
+.thm{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:8px;text-align:left}
+.thm.on{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.thm .sw{width:48px;height:36px;border-radius:9px;background:var(--b);border:1px solid rgba(127,127,127,.35);position:relative;flex:none;overflow:hidden}
+.thm .sw i{position:absolute;left:7px;right:7px;top:7px;height:12px;border-radius:4px;background:var(--c2)}
+.thm .sw::after{content:"";position:absolute;left:9px;bottom:6px;width:18px;height:5px;border-radius:3px;background:#ff4f00}
+.thm div{flex:1}.thm b{display:block;font-weight:600}.thm .sub{font-size:13.5px}
+.thm .ck{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:root[data-theme=dark] .fig:not(.color) img,:root[data-theme=midnight] .fig:not(.color) img{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .fig:not(.color) img{filter:invert(1)}}
+:root[data-theme=paper] .fig:not(.color) img{mix-blend-mode:multiply}
+</style>
+
+<style>
+.note{font-size:var(--fs);line-height:1.6}
+.note h2{font-size:23px;margin:1.6em 0 .6em;scroll-margin-top:70px}
+.note h3{font-size:18.5px;margin:1.4em 0 .5em;scroll-margin-top:70px}
+.note p{margin:0 0 .75em}
+.note .shade{background:var(--shade);margin:0;padding:.35em 12px;border-left:3px solid var(--acc)}
+.note .shade+.shade{padding-top:0}
+.note :not(.shade)+.shade{margin-top:.6em;padding-top:.7em;border-top-right-radius:10px}
+.note .shade:has(+ :not(.shade)){margin-bottom:.9em;padding-bottom:.7em;border-bottom-right-radius:10px}
+.note img.im{display:inline-block;vertical-align:middle;margin:0 2px;max-width:none}
+:root[data-theme=dark] .note img.im,:root[data-theme=midnight] .note img.im{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .note img.im{filter:invert(1)}}
+:root[data-theme=paper] .note img.im{mix-blend-mode:multiply}
+.note table{border-collapse:collapse;font-size:calc(var(--fs) - 2px);line-height:1.35;margin:.2em 0 1em;min-width:60%}
+.note td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.note tr:first-child td{font-weight:600;background:var(--shade)}
+.ntitle{font-size:28px;letter-spacing:-.01em;margin:4px 0 6px}
+.toc{display:grid;gap:2px}.toc button{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15.5px}.toc button.s{padding-left:20px;color:var(--mute);font-size:14.5px}
+#sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sheet .in{background:var(--bg);width:100%;max-width:760px;max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+#sheet h3{font-size:19px;margin:0 0 12px}
+#zoom{position:fixed;inset:0;z-index:30;background:var(--card);display:none;overflow:auto;padding:60px 10px 20px}
+#zoom.on{display:block}#zoom img{display:block;margin:auto;max-width:none}
+#zoom .ib{position:fixed;top:8px;right:8px;background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;pointer-events:none}
+.res{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.res .big{font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.res .big.ok{color:var(--ok)}.res .big.no{color:var(--bad)}
+.rl{display:grid;gap:6px}
+.rl button{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;width:100%;font-size:14.5px}
+.rl .m{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:13px}
+.rl .m.ok{background:var(--ok)}.rl .m.no{background:var(--bad)}.rl .m.na{background:var(--mute)}
+.rl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+
+<div id="sheet"><div class="in"></div></div>
+<div id="zoom"><button class="ib" id="zclose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt=""></div>
+
+<script>
+window.__K = (() => {
+  const SALT = Uint8Array.from(atob("qRe0NnvT93uOSKOIl3emnQ=="), c => c.charCodeAt(0)), ITER = 300000, SK = 'cfa.k';
+  const te = new TextEncoder();
+  async function check(key) {
+    const r = await fetch('data/k.bin', {cache: 'no-cache'}); const b = await r.arrayBuffer();
+    await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
+    return key;
+  }
+  const imp = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', true, ['decrypt']);
+  return new Promise(async res => {
+    let s = null; try { s = localStorage.getItem(SK); } catch (e) {}
+    if (s) {
+      try {
+        const k = await imp(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+        try { res(await check(k)); return; }
+        catch (e) { if (!e || e.name !== 'OperationError') { res(k); return; } }   // network trouble: trust the saved key
+      } catch (e) {}
+    }
+    const box = document.getElementById('lock'), f = box.querySelector('form'), inp = box.querySelector('input'), er = box.querySelector('.er'), bt = box.querySelector('button');
+    box.hidden = false; setTimeout(() => inp.focus(), 50);
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); er.textContent = '';
+      const pw = inp.value.toLowerCase().replace(/[^a-z]/g, '');
+      if (!pw) { er.textContent = 'Введите пароль'; return; }
+      bt.disabled = true; bt.textContent = 'Проверяю…';
+      try {
+        const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: SALT, iterations: ITER}, base, 256);
+        const key = await check(await imp(bits));
+        try { localStorage.setItem(SK, btoa(String.fromCharCode(...new Uint8Array(bits)))); } catch (e) {}
+        box.hidden = true; res(key);
+      } catch (e) {
+        er.textContent = e && e.name === 'OperationError' ? 'Неверный пароль' : 'Нет связи — проверьте интернет и попробуйте снова';
+        bt.disabled = false; bt.textContent = 'Открыть';
+      }
+    });
+  });
+})();
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const SUBJ = [
+  {id:'quant', en:'Quantitative Methods', ru:'Количественные методы', c:'#2563eb', sh:'Quant'},
+  {id:'econ', en:'Economics', ru:'Экономика', c:'#e09400', sh:'Economics'},
+  {id:'corp', en:'Corporate Issuers', ru:'Корпоративные эмитенты', c:'#7c3aed', sh:'Corporate'},
+  {id:'fsa', en:'Financial Statement Analysis', ru:'Анализ финансовой отчётности', c:'#16a34a', sh:'FSA'},
+  {id:'equity', en:'Equity Investments', ru:'Акции', c:'#dc2626', sh:'Equity'},
+  {id:'fi', en:'Fixed Income', ru:'Инструменты с фиксированным доходом', c:'#0891b2', sh:'Fixed Income'},
+  {id:'deriv', en:'Derivatives', ru:'Деривативы', c:'#db2777', sh:'Derivatives'},
+  {id:'alt', en:'Alternative Investments', ru:'Альтернативные инвестиции', c:'#a16207', sh:'Alternatives'},
+  {id:'pm', en:'Portfolio Management', ru:'Управление портфелем', c:'#ea580c', sh:'Portfolio'},
+  {id:'ethics', en:'Ethical and Professional Standards', ru:'Этика и профессиональные стандарты', c:'#0f766e', sh:'Ethics'}
+];
+const SC = id => (SUBJ.find(s => s.id === id) || {}).c || '#5a5e66';
+// small original illustrations, drawn in the subject colour (currentColor)
+const ART = {
+  quant: `<g fill="currentColor"><rect x="14" y="62" width="10" height="20" rx="2" opacity=".25"/><rect x="28" y="48" width="10" height="34" rx="2" opacity=".4"/><rect x="42" y="30" width="10" height="52" rx="2" opacity=".6"/><rect x="56" y="44" width="10" height="38" rx="2" opacity=".4"/><rect x="70" y="60" width="10" height="22" rx="2" opacity=".25"/></g><path class="dr" d="M8 80C30 80 34 20 48 20S66 80 88 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`,
+  econ: `<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M14 12v70h70" opacity=".35"/><path class="dr" d="M24 22 80 72"/><path class="dr" d="M24 72 80 22" opacity=".55"/></g><circle cx="52" cy="47" r="7" fill="currentColor"/>`,
+  corp: `<g fill="currentColor"><rect x="18" y="16" width="36" height="68" rx="3" opacity=".85"/><rect x="58" y="38" width="24" height="46" rx="3" opacity=".45"/></g><g fill="#fff" opacity=".9"><rect x="25" y="24" width="7" height="7" rx="1"/><rect x="40" y="24" width="7" height="7" rx="1"/><rect x="25" y="37" width="7" height="7" rx="1"/><rect x="40" y="37" width="7" height="7" rx="1"/><rect x="25" y="50" width="7" height="7" rx="1"/><rect x="40" y="50" width="7" height="7" rx="1"/><rect x="31" y="68" width="10" height="16" rx="1"/><rect x="64" y="46" width="12" height="5" rx="1"/><rect x="64" y="57" width="12" height="5" rx="1"/></g>`,
+  fsa: `<rect x="14" y="10" width="52" height="68" rx="6" fill="currentColor" opacity=".16"/><rect x="14" y="10" width="52" height="68" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M25 26h30M25 38h30M25 50h18" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle class="dr" cx="62" cy="60" r="14" fill="#fff" fill-opacity=".6" stroke="currentColor" stroke-width="5"/><path d="M72 70l12 12" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`,
+  equity: `<g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M22 52v26M40 40v28M58 26v30M76 12v30" opacity=".5"/></g><g fill="currentColor"><rect x="16" y="58" width="12" height="14" rx="2" opacity=".5"/><rect x="34" y="46" width="12" height="16" rx="2" opacity=".65"/><rect x="52" y="32" width="12" height="18" rx="2" opacity=".8"/><rect x="70" y="18" width="12" height="18" rx="2"/></g><path class="dr" d="M10 86 34 70 52 74 86 50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  fi: `<rect x="8" y="20" width="70" height="54" rx="6" fill="currentColor" opacity=".16"/><rect x="8" y="20" width="70" height="54" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 34h34M18 46h26" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="58" cy="58" r="10" fill="currentColor"/><path d="M84 24v46" stroke="currentColor" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>`,
+  deriv: `<path d="M12 10v74h74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".35"/><path d="M46 20v62" stroke="currentColor" stroke-width="3" stroke-dasharray="4 6" opacity=".5"/><path class="dr" d="M14 66h32l38-46" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  alt: `<path d="M10 50 34 28l24 22v32H10z" fill="currentColor" opacity=".75"/><rect x="27" y="62" width="12" height="20" fill="#fff" opacity=".85"/><g fill="currentColor"><path d="M56 82l4-12h24l4 12z" opacity=".55"/><path d="M62 68l4-12h14l4 12z"/></g>`,
+  pm: `<circle cx="48" cy="48" r="18" fill="none" stroke="currentColor" stroke-width="36" stroke-dasharray="51 113" opacity=".9"/><circle cx="48" cy="48" r="18" fill="none" stroke="currentColor" stroke-width="36" stroke-dasharray="34 113" stroke-dashoffset="-51" opacity=".5"/><circle cx="48" cy="48" r="18" fill="none" stroke="currentColor" stroke-width="36" stroke-dasharray="28 113" stroke-dashoffset="-85" opacity=".25"/>`,
+  ethics: `<rect x="45" y="16" width="6" height="62" rx="3" fill="currentColor"/><rect x="28" y="76" width="40" height="7" rx="3.5" fill="currentColor"/><rect class="sw" x="14" y="22" width="68" height="5" rx="2.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" opacity=".6"><path d="M18 26 10 52M18 26l12 26M78 26l-8 26M78 26l12 26"/></g><g fill="currentColor" opacity=".55"><path d="M7 52h26a13 9 0 0 1-26 0z"/><path d="M67 52h26a13 9 0 0 1-26 0z"/></g>`
+};
+const art = (id, cls = '') => `<svg class="art ${cls}" viewBox="0 0 96 96" aria-hidden="true">${ART[id] || ''}</svg>`;
+const AVAILABLE = ['quant', 'econ', 'corp', 'fsa', 'equity', 'fi', 'deriv', 'alt', 'pm', 'ethics'];          // subjects that have data files
+const SEC_PER_Q = 90;                 // CFA L1 pace: 180 questions in 4.5 hours
+const MAN = {}, QC = {}, QIDX = {}, NC = {};
+const sname = id => (SUBJ.find(s => s.id === id) || {}).en || id;
+
+// ---------- progress ----------
+let P = LS.get('cfa.p', null) || {v:1, q:{}, bm:{}, ex:{}};
+let UI = LS.get('cfa.ui', {fs:1});
+// colour themes: auto follows the device; paper = warm light for long reading; midnight = deep blue dark
+const THEMES = [
+  ['auto', 'Как на устройстве', 'светлая днём, тёмная — если так настроено в системе', 'linear-gradient(135deg,#e9eaec 50%,#141517 50%)', 'linear-gradient(135deg,#fff 50%,#1e2023 50%)'],
+  ['light', 'Светлая', 'серый фон, белые карточки', '#e9eaec', '#fff'],
+  ['dark', 'Тёмная', 'графит, мягкий контраст', '#141517', '#1e2023'],
+  ['paper', 'Бумага', 'тёплый кремовый фон для долгого чтения', '#efe6d3', '#fbf6ea'],
+  ['midnight', 'Полночь', 'глубокий синий, удобно вечером', '#0b1120', '#141c30']
+];
+function applyTheme() {
+  const t = UI.th || 'auto', r = document.documentElement;
+  if (t === 'auto') delete r.dataset.theme; else r.dataset.theme = t;
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.content = getComputedStyle(document.body).backgroundColor;
+}
+const themeList = () => THEMES.map(([id, name, d, b, c2]) => `<button class="thm ${(UI.th || 'auto') === id ? 'on' : ''}" data-a="theme" data-v="${id}"><span class="sw" style="--b:${b};--c2:${c2}"><i></i></span><div><b>${name}</b><span class="sub">${d}</span></div>${(UI.th || 'auto') === id ? '<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</button>`).join('');
+applyTheme();
+let S = LS.get('cfa.s', null);
+let NP = LS.get('cfa.np', {});
+let stack = [];
+let syncState = 'local';
+const saveP = () => { LS.set('cfa.p', P); pushRemote(); };
+const saveS = () => LS.set('cfa.s', S);
+function record(key, ok) {
+  const e = P.q[key] || {a:0, r:0, s:0};
+  e.a++; if (ok) { e.r++; e.s++; } else e.s = 0;
+  e.l = ok ? 1 : 0; e.t = Date.now();
+  P.q[key] = e;
+}
+const isMist = k => { const e = P.q[k]; return !!e && e.r < e.a && e.s < 2; };
+const isBm = k => !!(P.bm[k] && P.bm[k].on);
+
+// ---------- cross-device sync (per-person private db doc) ----------
+let REF = null, remoteSeen = null, writing = false, again = false, pushT = 0;
+function merge(a, b) {
+  const out = {v:1, q:{...a.q}, bm:{...a.bm}, ex:{...a.ex}};
+  for (const [k, e] of Object.entries(b.q || {})) { const m = out.q[k]; if (!m || e.a > m.a || (e.a === m.a && (e.t||0) > (m.t||0))) out.q[k] = e; }
+  for (const [k, e] of Object.entries(b.bm || {})) { const m = out.bm[k]; if (!m || (e.t||0) > (m.t||0)) out.bm[k] = e; }
+  for (const [k, e] of Object.entries(b.ex || {})) out.ex[k] = e;
+  const ids = Object.keys(out.ex).sort().slice(0, -40); ids.forEach(i => delete out.ex[i]);
+  return out;
+}
+function pushRemote() {
+  if (!REF || remoteSeen === null) return;
+  clearTimeout(pushT);
+  pushT = setTimeout(async () => {
+    const body = JSON.stringify(P);
+    if (body === remoteSeen) return;
+    if (writing) { again = true; return; }
+    writing = true;
+    try { await REF.set(JSON.parse(body)); remoteSeen = body; syncState = 'ok'; }
+    catch (e) { syncState = 'err'; }
+    writing = false;
+    if (again) { again = false; pushRemote(); }
+  }, 1200);
+}
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    REF = db.doc('data/users/' + id + '/progress');
+    syncState = 'wait';
+    REF.onSnapshot(snap => {
+      if (!snap.exists && snap.metadata && snap.metadata.fromCache) return;
+      const r = snap.exists ? snap.data() : null;
+      const merged = r ? merge(P, r) : P;
+      remoteSeen = r ? JSON.stringify(r) : '';
+      const changed = JSON.stringify(merged) !== JSON.stringify(P);
+      P = merged; LS.set('cfa.p', P); syncState = 'ok';
+      pushRemote();
+      if (changed && !document.body.classList.contains('quiz')) render();
+    }, () => { syncState = 'err'; });
+  } catch (e) {}
+})();
+
+// ---------- data ----------
+const fetchJSON = async url => {                              // encrypted build: data/*.bin = iv + AES-GCM(gzip(json))
+  const key = await window.__K;
+  const r = await fetch(url.replace(/\.json$/, '.bin')); if (!r.ok) throw new Error(url + ' ' + r.status);
+  const b = await r.arrayBuffer();
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
+  return JSON.parse(await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+};
+async function loadMan(subj) {
+  if (!MAN[subj]) MAN[subj] = fetchJSON(`data/${subj}/manifest.json`);
+  return MAN[subj];
+}
+const manNow = {};
+async function loadMans() { for (const s of AVAILABLE) { try { manNow[s] = await loadMan(s); } catch (e) { manNow[s] = null; } } }
+function loadQ(subj, n) {
+  const k = subj + ':' + n;
+  if (!QC[k]) QC[k] = fetchJSON(`data/${subj}/q${String(n).padStart(2,'0')}.json`).then(d => {
+    const a = Array.isArray(d) ? d : d.qs, th = Array.isArray(d) ? {} : (d.th || {});
+    a.forEach(q => { if (q.lk && th[q.lk]) q.th = th[q.lk]; QIDX[subj + ':' + q.id] = q; });
+    return a;
+  });
+  return QC[k];
+}
+function loadN(subj, n) {
+  const k = subj + ':' + n;
+  if (!NC[k]) NC[k] = fetchJSON(`data/${subj}/n${String(n).padStart(2,'0')}.json`);
+  return NC[k];
+}
+const KMOD = {};   // key -> {subj, n}
+const modOf = (s, n) => manNow[s]?.modules.find(x => x.n === +n);
+const mlab = (s, n) => modOf(s, n)?.tag || 'LM' + String(n).padStart(2,'0');
+function indexMan() {
+  for (const s of AVAILABLE) { const m = manNow[s]; if (!m) continue; for (const mod of m.modules) for (const id of mod.ids) KMOD[s + ':' + id] = {subj:s, n:mod.n}; }
+}
+// keysOf(subj) = current-curriculum modules only; keysOf(subj, n) = that module (old sections included); old=true adds old sections
+const keysOf = (subj, n, old) => { const m = manNow[subj]; if (!m) return []; return m.modules.filter(x => n == null ? (old || !x.old) : x.n === n).flatMap(x => x.ids.map(id => subj + ':' + id)); };
+const allKeys = old => AVAILABLE.flatMap(s => keysOf(s, null, old));
+async function ensure(keys) {
+  const need = new Set(keys.map(k => KMOD[k]).filter(Boolean).map(m => m.subj + ':' + m.n));
+  await Promise.all([...need].map(x => { const [s, n] = x.split(':'); return loadQ(s, +n); }));
+}
+function stat(keys) {
+  let seen = 0, ok = 0, bad = 0, r = 0, a = 0;
+  for (const k of keys) { const e = P.q[k]; if (!e) continue; seen++; a += e.a; r += e.r; if (e.l) ok++; else bad++; }
+  return {n: keys.length, seen, ok, bad, acc: a ? Math.round(100 * r / a) : null};
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- navigation ----------
+const main = $('#main'), top = $('#top');
+// every move remembers where you were, so "Назад" returns to the previous place
+let hist = [];
+const standalone = (() => { try { return window.top === window; } catch (e) { return false; } })();
+function remember() {
+  hist.push({stack: JSON.parse(JSON.stringify(stack)), y: scrollY});
+  if (hist.length > 60) hist.shift();
+  if (standalone) try { history.pushState({cfa: hist.length}, ''); } catch (e) {}
+}
+function go(name, p = {}) { remember(); stack.push({name, ...p}); window.scrollTo(0, 0); render(); }
+function tab(name) { if (!(stack.length === 1 && stack[0].name === name)) remember(); stack = [{name}]; window.scrollTo(0, 0); render(); }
+const stale = h => h.stack.some(x => (x.name === 'quiz' || x.name === 'results') && !S);
+function restore(skip) {
+  let h;
+  do { h = hist.pop(); } while (h && (stale(h) || (skip && skip(h))));
+  if (!h) { stack = [{name:'home'}]; render(); return; }
+  stack = h.stack; stack[stack.length - 1]._y = h.y; render();
+}
+function back() {
+  if (standalone && hist.length) { try { history.back(); return; } catch (e) {} }
+  restore();
+}
+if (standalone) addEventListener('popstate', () => { if (hist.length) restore(); });
+const IC = {
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>',
+  aa:'<svg viewBox="0 0 24 24"><path d="M3 19 8 6l5 13M5 14h6M15 19l3.5-9 3.5 9M16 16h5"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  pal:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.8" r="1.2"/></svg>'
+};
+function setTop(title, {left = hist.length ? 'back' : null, right = ''} = {}) {
+  top.innerHTML = (left ? `<button class="ib" data-a="${left === 'x' ? 'quit' : 'back'}" aria-label="Назад">${IC[left]}</button>` : '') +
+    `<div class="t">${esc(title)}</div>` + right;
+}
+let renderSeq = 0;
+async function render() {
+  const v = stack[stack.length - 1] || {name:'home'};
+  const seq = ++renderSeq;
+  document.body.classList.toggle('quiz', v.name === 'quiz');
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === (stack[0] || {}).name));
+  const mc = allKeys(true).filter(isMist).length;
+  const nb = document.querySelector('#nav [data-tab=mist]');
+  nb.querySelector('.bd')?.remove(); if (mc) nb.insertAdjacentHTML('beforeend', `<span class="bd">${mc}</span>`);
+  document.documentElement.style.setProperty('--fs', [15, 17, 19.5][UI.fs] + 'px');
+  document.documentElement.style.setProperty('--k', [0.92, 1, 1.13][UI.fs]);
+  try {
+    const html = await V[v.name](v);
+    if (seq !== renderSeq) return;
+    if (html != null) main.innerHTML = html;
+    AFTER[v.name] && AFTER[v.name](v);
+    if (v._y != null) { window.scrollTo(0, v._y); delete v._y; }
+  } catch (e) {
+    main.innerHTML = `<div class="empty">Не удалось загрузить данные. Проверьте соединение и попробуйте ещё раз.<br><br><button class="btn" data-a="retry">Повторить</button></div>`;
+  }
+  try { window.claude?.hot?.snapshot?.(() => ({stack, hist})); } catch (e) {}
+}
+const AFTER = {};
+
+// ---------- views ----------
+const V = {};
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+function barHTML(st) { return `<div class="bar"><i style="width:${pct(st.seen, st.n)}%"></i><b style="width:${pct(st.ok, st.n)}%"></b></div>`; }
+
+V.home = () => {
+  setTop('CFA Level I', {right: `<button class="ib" data-a="themes" aria-label="Тема оформления">${IC.pal}</button>`});
+  const keys = allKeys(), st = stat(keys), mc = allKeys(true).filter(isMist).length, bm = allKeys(true).filter(isBm).length;
+  // progress ring: one arc per subject, sized by its share of the bank; filled part = correct answers
+  const R = 52, C = 2 * Math.PI * R, live = AVAILABLE.filter(s => manNow[s] && keysOf(s).length);
+  let off = 0;
+  const arcs = live.map((id, i) => {
+    const t = stat(keysOf(id)), len = C * t.n / Math.max(1, st.n), gap = live.length > 1 ? 4 : 0;
+    const seg = Math.max(0, len - gap), fill = seg * t.ok / Math.max(1, t.n);
+    const a = `<circle cx="64" cy="64" r="${R}" stroke="${SC(id)}" stroke-opacity=".28" stroke-dasharray="${seg} ${C}" stroke-dashoffset="${-off}"/>` +
+      (fill > 0 ? `<circle class="arc" cx="64" cy="64" r="${R}" stroke="${SC(id)}" stroke-dasharray="${fill} ${C}" stroke-dashoffset="${-off}" style="--c:${C}"/>` : '');
+    off += len; return a;
+  }).join('');
+  const legend = live.map(id => { const t = stat(keysOf(id)); return `<span><i style="background:${SC(id)}"></i>${esc((SUBJ.find(x => x.id === id) || {}).sh || id)} ${pct(t.ok, t.n)}%</span>`; }).join('');
+  const tiles = SUBJ.map((s, i) => {
+    const has = AVAILABLE.includes(s.id) && manNow[s.id];
+    if (!has) return `<div class="tile off" style="--c:${s.c};--i:${i}">${art(s.id)}<b>${esc(s.en)}</b><span class="sub">скоро</span></div>`;
+    const t = stat(keysOf(s.id));
+    if (!t.n) return `<button class="tile" data-a="subj" data-s="${s.id}" style="--c:${s.c};--i:${i}">${art(s.id, 'go')}<b>${esc(s.en)}</b><span class="sub">конспекты · ${manNow[s.id].modules.filter(m => m.notes).length} модулей</span></button>`;
+    return `<button class="tile" data-a="subj" data-s="${s.id}" style="--c:${s.c};--i:${i}">${art(s.id, 'go')}<b>${esc(s.en)}</b>
+      <span class="sub">${t.ok}/${t.n} верно${t.acc != null ? ' · ' + t.acc + '%' : ''}</span><span class="tb"><i style="width:${pct(t.seen, t.n)}%"></i><b style="width:${pct(t.ok, t.n)}%"></b></span></button>`;
+  }).join('');
+  const resume = S && !S.done ? `<button class="btn p w" data-a="resume">Продолжить: ${esc(S.title)} · ${Object.keys(S.ans).length}/${S.keys.length}</button>` : '';
+  return `<section class="hero">
+    <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><g fill="none" stroke-width="14" transform="rotate(-90 64 64)">${arcs}</g></svg>
+      <div class="rc"><b>${pct(st.ok, st.n)}%</b><span>верно</span></div></div>
+    <div class="hs"><div><b>${st.seen}</b> из ${st.n} пройдено</div><div><b>${st.acc == null ? '—' : st.acc + '%'}</b> точность</div><div><b>${mc}</b> ошибок в работе</div><div class="lg">${legend}</div></div>
+  </section>
+  <div class="row qa">${resume}
+  <button class="btn p w" data-a="quick"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>20 случайных</button>
+  <button class="btn w ex" data-a="tab" data-t="exam"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Экзамен</button>
+  ${bm ? `<button class="btn w" data-a="bm"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>Избранное · ${bm}</button>` : ''}</div>
+  <h2 class="sec">Предметы</h2><div class="tiles">${tiles}</div>`;
+};
+
+V.subj = v => {
+  const s = SUBJ.find(x => x.id === v.s), m = manNow[v.s];
+  setTop(s.en);
+  const ks = keysOf(v.s), nw = ks.filter(k => !P.q[k]).length, ms = ks.filter(isMist).length, ts = stat(ks);
+  const card = (mod, i) => {
+    const t = stat(keysOf(v.s, mod.n));
+    return `<div class="item" style="--i:${i}"><div class="h"><span class="tag">${mlab(v.s, mod.n)}</span><b>${esc(mod.title)}</b></div>
+      <div class="sub" style="margin-top:6px">${mod.q ? `верно ${t.ok} из ${t.n}${t.acc != null ? ' · точность ' + t.acc + '%' : ''}` : 'вопросов пока нет'}</div>${mod.q ? barHTML(t) : ''}
+      <div class="acts">${mod.q ? `<button class="btn p" data-a="mod" data-s="${v.s}" data-n="${mod.n}">Вопросы · ${mod.q}</button>` : ''}${mod.notes ? `<button class="btn" data-a="note" data-s="${v.s}" data-n="${mod.n}">Конспект</button>` : ''}</div></div>`;
+  };
+  const mods = m.modules.filter(x => !x.old).map(card).join(''), olds = m.modules.filter(x => x.old);
+  return `<div class="shead" style="--c:${s.c}">${art(v.s, 'go')}<div><h1>${esc(s.en)}</h1><p>${esc(s.ru)}</p><p>${ts.n ? `<b>${ts.ok}</b> из ${ts.n} верно${ts.acc != null ? ' · точность ' + ts.acc + '%' : ''}` : `${m.modules.length} модулей конспектов`}</p></div></div>
+    <div class="subjwrap" style="--c:${s.c}">${ks.length ? '' : '<div class="empty" style="margin-bottom:6px">Банк вопросов по этому предмету пока не добавлен. Конспекты уже доступны.</div>'}<div class="row" ${ks.length ? '' : 'hidden'}><button class="btn sc w" data-a="run" data-k="subj-all" data-s="${v.s}">Все вопросы · ${ks.length}</button>
+    <button class="btn w" data-a="run" data-k="subj-new" data-s="${v.s}" ${nw ? '' : 'disabled'}>Новые · ${nw}</button>
+    <button class="btn w" data-a="run" data-k="subj-mist" data-s="${v.s}" ${ms ? '' : 'disabled'}>Ошибки · ${ms}</button></div>
+    <div class="legend" ${ks.length ? '' : 'hidden'}><span><i style="background:var(--ok)"></i>верно в последний раз</span><span><i style="background:var(--bad)"></i>неверно</span></div>
+    <h2 class="sec">Модули</h2><div class="list mods anim">${mods}</div>${olds.length ? `<h2 class="sec">Старая программа</h2><p class="sub" style="margin-top:-4px">Темы, которых нет в программе 2027. Вопросы в «Все вопросы» и экзамен по предмету не входят — только здесь.</p><div class="list mods anim">${olds.map(card).join('')}</div>` : ''}</div>`;
+};
+
+V.mod = v => {
+  const m = manNow[v.s].modules.find(x => x.n === v.n);
+  setTop(mlab(v.s, v.n) + ' · вопросы');
+  const ks = keysOf(v.s, v.n), t = stat(ks), nw = ks.filter(k => !P.q[k]).length, ms = ks.filter(isMist).length;
+  const grid = ks.map((k, i) => { const e = P.q[k]; return `<button class="dot ${e ? (e.l ? 'ok' : 'no') : ''}" data-a="runat" data-i="${i}">${i + 1}</button>`; }).join('');
+  return `<div class="subjwrap" style="--c:${SC(v.s)}"><span class="tag">${mlab(v.s, v.n)} · ${esc(sname(v.s))}</span><h1 class="ntitle">${esc(m.title)}</h1>${m.old ? '<p class="oldnote">Тема из программы прошлых лет — в программе 2027 её нет. Можно пропустить или решать для общего понимания.</p>' : ''}<p class="sub">${m.q} вопросов · верно ${t.ok}${t.acc != null ? ' · точность ' + t.acc + '%' : ''}</p>
+  <div class="list" style="margin-top:14px">
+    <button class="btn sc" data-a="run" data-k="mod-seq">По порядку</button>
+    <button class="btn d" data-a="run" data-k="mod-rand">Вперемешку</button>
+    <div class="row"><button class="btn w" data-a="run" data-k="mod-new" ${nw ? '' : 'disabled'}>Только новые · ${nw}</button>
+    <button class="btn w" data-a="run" data-k="mod-mist" ${ms ? '' : 'disabled'}>Только ошибки · ${ms}</button></div>
+    ${m.notes ? `<button class="btn" data-a="note" data-s="${v.s}" data-n="${v.n}">Открыть конспект модуля</button>` : ''}
+  </div>
+  <h2 class="sec">Билет целиком</h2><p class="sub" style="margin-top:-4px">Нажмите на номер, чтобы начать с этого вопроса.</p>
+  <div class="chips" style="gap:6px">${grid}</div></div>`;
+};
+
+// ---------- quiz ----------
+function startSession({mode = 'practice', title, keys, at = 0, limit = 0}) {
+  if (!keys.length) { toast('Нет вопросов для этой подборки'); return; }
+  S = {id: Date.now().toString(36), mode, title, keys, idx: at, ans: {}, rev: {}, start: Date.now(), limit, done: false};
+  saveS(); go('quiz');
+}
+let tick = 0;
+V.quiz = async () => {
+  if (!S) { back(); return null; }
+  await ensure(S.keys);
+  const k = S.keys[S.idx], q = QIDX[k], mod = KMOD[k] || {};
+  const exam = S.mode === 'exam' && !S.done;
+  const mine = S.ans[S.idx], shown = !exam && (S.rev[S.idx] || S.done);
+  const right = (S.mode === 'exam' ? '<span id="timer"></span>' : `<span id="timer" class="sub">${S.idx + 1}/${S.keys.length}</span>`) +
+    `<button class="ib ${isBm(k) ? 'on' : ''}" data-a="bmk" aria-label="В избранное">${IC.star}</button>`;
+  setTop(S.title, {left: S.done ? 'back' : 'x', right});
+  const dots = S.keys.map((kk, i) => {
+    let c = '';
+    if (S.ans[i]) { if (S.mode === 'exam' && !S.done) c = 'a'; else c = S.ans[i] === QIDX[kk]?.ans ? 'ok' : 'no'; }
+    return `<button class="dot ${c} ${i === S.idx ? 'cur' : ''}" data-a="jump" data-i="${i}">${i + 1}</button>`;
+  }).join('');
+  if (!q) return `<div class="empty">Вопрос не найден.</div>`;
+  const opts = Object.entries(q.opts).map(([L, c]) => {
+    let cls = '';
+    if (shown) { if (L === q.ans) cls = 'ok'; else if (L === mine) cls = 'no'; if (S.just === S.idx && L === mine) cls += ' just'; }
+    else if (L === mine) cls = 'sel';
+    return `<button class="opt ${cls}" data-a="ans" data-l="${L}" ${shown ? 'disabled' : ''}><span class="l">${L}</span><div class="c">${blocks(c)}</div></button>`;
+  }).join('');
+  let after = '';
+  if (shown) {
+    const ok = mine === q.ans;
+    after = (mine ? `<div class="verdict ${ok ? 'ok' : 'no'}${S.just === S.idx ? ' just' : ''}"><svg viewBox="0 0 24 24">${ok ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 7l10 10M17 7 7 17"/>'}</svg>${ok ? 'Верно' : 'Неверно — правильный ответ ' + q.ans}</div>` : `<div class="verdict no">Без ответа — правильный ответ ${q.ans}</div>`) +
+      (q.cx ? `<div class="expl"><h4>Разбор <span class="by">Claude</span></h4>${q.kc ? '<p class="kc">В исходном файле нет ответов — правильный вариант определил Claude.</p>' : ''}${q.ka ? `<p class="kc">В источнике отмечен вариант ${q.ka}, но это ошибка ключа — засчитывается ${q.ans}.</p>` : ''}<div class="cx">${q.cx}</div>` +
+        (q.expl && q.expl.length ? `<details class="th"><summary>Исходное объяснение (Kaplan)</summary>${blocks(q.expl)}</details>` : '') + `<div class="los">${esc(q.los)}</div>`
+      : `<div class="expl"><h4>Разбор${q.src === 'k' ? ' <span class="by">Kaplan</span>' : ''}</h4>${blocks(q.expl)}<div class="los">${esc(q.los)}</div>`) +
+      (q.th && q.th.length ? `<details class="th"><summary>Теория по этому LOS</summary>${blocks(q.th)}</details>` : '') + `</div>`;
+  }
+  const last = S.idx === S.keys.length - 1;
+  let bar;
+  if (exam) bar = `<button class="btn" data-a="prev" ${S.idx ? '' : 'disabled'}>Назад</button>` + (last ? `<button class="btn p" data-a="finish">Завершить</button>` : `<button class="btn d" data-a="next">${mine ? 'Дальше' : 'Пропустить'}</button>`);
+  else if (S.done) bar = `<button class="btn" data-a="prev" ${S.idx ? '' : 'disabled'}>Назад</button><button class="btn d" data-a="${last ? 'results' : 'next'}">${last ? 'К итогам' : 'Дальше'}</button>`;
+  else bar = `<button class="btn bk" data-a="prev" ${S.idx ? '' : 'disabled'} aria-label="Предыдущий вопрос"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>` +
+    (manNow[mod.subj]?.modules.find(x => x.n === mod.n)?.notes ? `<button class="btn" data-a="qnote">Конспект</button>` : '') +
+    (shown ? `<button class="btn p" data-a="${last ? 'finish' : 'next'}">${last ? 'Итоги' : 'Дальше'}</button>` : `<button class="btn" data-a="next">${last ? 'Итоги' : 'Пропустить'}</button>`);
+  return `<div class="dots" id="dots">${dots}</div>
+  <div class="qmeta" style="--c:${SC(mod.subj)}"><span class="tag ct">${mlab(mod.subj, mod.n)}</span><span>${esc(sname(mod.subj))}</span><span>· ${q.src === 'k' ? 'Kaplan R' + esc(q.r) + ' · ' + esc(q.id.slice(1)) : 'Q.' + esc(q.id)}</span><span class="yr ${q.src === 'k' ? 'y24' : 'y27'}" title="${q.src === 'k' ? 'Банк Kaplan 2024 года' : 'Банк 2027 года'}">${q.src === 'k' ? '2024' : '2027'}</span></div>
+  ${q.title ? `<div class="qtitle">${esc(q.title)}</div>` : ''}<div class="qtext">${blocks(q.stem)}</div><div class="opts">${opts}</div>${after}<div class="qbar">${bar}</div>`;
+};
+AFTER.quiz = () => {
+  if (S) S.just = null;
+  const d = document.querySelector('.dot.cur'); if (d) d.scrollIntoView({block:'nearest', inline:'center'});
+  clearInterval(tick);
+  if (S && S.mode === 'exam' && !S.done && S.limit) {
+    const upd = () => {
+      const left = Math.max(0, S.limit - Math.floor((Date.now() - S.start) / 1000));
+      const el = $('#timer'); if (el) { el.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')}`; el.classList.toggle('low', left < 300); }
+      if (!left) { clearInterval(tick); finish(true); }
+    };
+    upd(); tick = setInterval(upd, 1000);
+  }
+};
+function blocks(list) {
+  return (list || []).map(b => {
+    if (b.t === 'img') return `<div class="fig"><img src="${b.src}" style="--w:${b.w}" alt="формула или таблица" data-a="zoom"></div>`;
+    if (b.tbl) return `<div class="tw">${b.h}</div>`;
+    return `<p${b.li ? ' class="li"' : b.ind ? ' class="ind"' : ''}>${b.h}</p>`;
+  }).join('');
+}
+function finish(auto) {
+  if (!S) return;
+  if (S.mode === 'exam' && !S.done) {
+    S.keys.forEach((k, i) => { if (S.ans[i]) record(k, S.ans[i] === QIDX[k].ans); });
+    const c = S.keys.filter((k, i) => S.ans[i] === QIDX[k].ans).length;
+    P.ex[S.id] = {t: S.start, n: S.keys.length, c, d: Math.round((Date.now() - S.start) / 1000), s: [...new Set(S.keys.map(k => KMOD[k]?.subj))]};
+    saveP();
+    if (auto) toast('Время вышло');
+  }
+  S.done = true; S.end = S.end || Date.now(); saveS(); clearInterval(tick);
+  const pre = hist.length ? hist[hist.length - 1] : null;      // where the quiz was started from
+  if (pre && !pre.stack.some(x => x.name === 'quiz')) { hist.pop(); stack = pre.stack; } else stack = stack.filter(x => x.name !== 'quiz');
+  go('results');
+}
+V.results = async () => {
+  if (!S) { tab('home'); return null; }
+  await ensure(S.keys);
+  setTop(S.mode === 'exam' ? 'Итоги экзамена' : 'Итоги тренировки', {left:'back'});
+  const n = S.keys.length, c = S.keys.filter((k, i) => S.ans[i] === QIDX[k].ans).length, done = Object.keys(S.ans).length, p = pct(c, n);
+  const byMod = {};
+  S.keys.forEach((k, i) => { const m = KMOD[k]; const id = m.subj + ':' + m.n; byMod[id] = byMod[id] || {m, n:0, c:0}; byMod[id].n++; if (S.ans[i] === QIDX[k].ans) byMod[id].c++; });
+  const mods = Object.values(byMod).sort((a, b) => a.m.n - b.m.n).map(x => {
+    const mm = manNow[x.m.subj].modules.find(y => y.n === x.m.n);
+    return `<div class="item"><div class="h"><span class="tag">${mlab(x.m.subj, x.m.n)}</span><b style="font-size:15px">${esc(mm.title)}</b><span class="n">${x.c}/${x.n}</span></div><div class="bar"><b style="width:${pct(x.c, x.n)}%"></b></div></div>`;
+  }).join('');
+  const rl = S.keys.map((k, i) => { const a = S.ans[i], ok = a === QIDX[k].ans; const txt = (QIDX[k].stem[0]?.h || '').replace(/<[^>]+>/g, ''); return `<button data-a="review" data-i="${i}"><span class="m ${a ? (ok ? 'ok' : 'no') : 'na'}">${i + 1}</span><span>${esc(txt.replace(/&[a-z#0-9]+;/g, ' '))}</span></button>`; }).join('');
+  const dur = Math.round(((S.end || Date.now()) - S.start) / 60000);
+  return `<div class="res"><div class="big ${p >= 70 ? 'ok' : 'no'}">${p}%</div><div><b>${c} из ${n} верно</b><div class="sub">отвечено ${done} · ${dur} мин${S.mode === 'exam' ? ' · ориентир 70%' : ''}</div></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn p w" data-a="review" data-i="0">Разобрать ответы</button>
+  ${S.keys.some((k, i) => S.ans[i] !== QIDX[k].ans) ? `<button class="btn d w" data-a="redo">Перерешать ошибки</button>` : ''}</div>
+  <h2 class="sec">По модулям</h2><div class="list">${mods}</div>
+  <h2 class="sec">Вопросы</h2><div class="rl">${rl}</div>`;
+};
+
+// ---------- exam setup ----------
+let EX = LS.get('cfa.exs', {subs: AVAILABLE.slice(), n: 30, timer: true});
+V.exam = () => {
+  setTop('Пробный экзамен');
+  const subs = SUBJ.filter(s => AVAILABLE.includes(s.id) && manNow[s.id] && keysOf(s.id).length);
+  EX.subs = EX.subs.filter(s => subs.some(x => x.id === s)); if (!EX.subs.length) EX.subs = subs.map(s => s.id);
+  const pool = EX.subs.flatMap(s => keysOf(s)).length;
+  const counts = [10, 30, 60, 90, 180].filter(x => x <= pool || x === 10);
+  const n = Math.min(EX.n, pool);
+  const hist = Object.entries(P.ex).sort((a, b) => b[1].t - a[1].t).slice(0, 8).map(([id, e]) =>
+    `<div class="kv"><span>${new Date(e.t).toLocaleDateString('ru-RU', {day:'numeric', month:'short'})} · ${e.n} вопр. · ${Math.round(e.d / 60)} мин</span><span style="color:${pct(e.c, e.n) >= 70 ? 'var(--ok)' : 'var(--bad)'};font-weight:600">${pct(e.c, e.n)}%</span></div>`).join('');
+  return `<p class="sub" style="margin-top:0">Как на настоящем экзамене: ответы и разбор — только после завершения, ${SEC_PER_Q} секунд на вопрос.</p>
+  <h2 class="sec">Предметы</h2><div class="chips">${subs.map(s => `<button class="chip sch ${EX.subs.includes(s.id) ? 'on' : ''}" style="--c:${s.c}" data-a="exs" data-s="${s.id}">${esc(s.en)}</button>`).join('')}</div>
+  <p class="sub">Остальные предметы появятся, когда будут добавлены их банки вопросов.</p>
+  <h2 class="sec">Количество вопросов</h2><div class="chips">${counts.map(c => `<button class="chip ${c === EX.n ? 'on' : ''}" data-a="exn" data-n="${c}">${c}</button>`).join('')}</div>
+  <h2 class="sec">Таймер</h2><div class="chips"><button class="chip ${EX.timer ? 'on' : ''}" data-a="ext" data-v="1">${Math.round(n * SEC_PER_Q / 60)} мин</button><button class="chip ${EX.timer ? '' : 'on'}" data-a="ext" data-v="0">Без таймера</button></div>
+  <div style="margin-top:22px"><button class="btn p" style="width:100%" data-a="exgo" ${pool ? '' : 'disabled'}>Начать экзамен · ${n} вопросов</button></div>
+  ${hist ? `<h2 class="sec">Прошлые попытки</h2><div>${hist}</div>` : ''}`;
+};
+
+// ---------- mistakes & bookmarks ----------
+V.mist = () => {
+  setTop('Работа над ошибками');
+  const ks = allKeys(true).filter(isMist);
+  if (!ks.length) return `<div class="empty">Ошибок нет. Вопрос попадает сюда после неверного ответа и уходит, когда вы ответите на него верно два раза подряд.</div>`;
+  const by = {};
+  ks.forEach(k => { const m = KMOD[k]; const id = m.subj + ':' + m.n; (by[id] = by[id] || {m, ks:[]}).ks.push(k); });
+  const rows = Object.values(by).sort((a, b) => a.m.subj.localeCompare(b.m.subj) || a.m.n - b.m.n).map(x => {
+    const mm = manNow[x.m.subj].modules.find(y => y.n === x.m.n);
+    return `<button class="item" data-a="mistmod" data-s="${x.m.subj}" data-n="${x.m.n}"><div class="h"><span class="tag">${mlab(x.m.subj, x.m.n)}</span><b style="font-size:15.5px">${esc(mm.title)}</b><span class="n">${x.ks.length}</span></div><div class="sub">${esc(sname(x.m.subj))}</div></button>`;
+  }).join('');
+  return `<p class="sub" style="margin-top:0">Вопрос уходит из списка, когда вы ответите на него верно два раза подряд.</p>
+  <button class="btn p" style="width:100%" data-a="mistall">Решать все ошибки · ${ks.length}</button>
+  <h2 class="sec">По модулям</h2><div class="list">${rows}</div>`;
+};
+V.bm = () => {
+  setTop('Избранное');
+  const ks = allKeys(true).filter(isBm);
+  if (!ks.length) return `<div class="empty">Отмечайте вопросы звёздочкой во время решения — они соберутся здесь.</div>`;
+  return `<button class="btn p" style="width:100%" data-a="bmrun">Решать избранное · ${ks.length}</button>`;
+};
+
+// ---------- notes ----------
+V.notes = () => {
+  setTop('Конспекты');
+  return SUBJ.map(s => {
+    const m = AVAILABLE.includes(s.id) && manNow[s.id];
+    const mods = m ? m.modules.filter(x => x.notes) : [];
+    const hd = `<h2 class="sec nh" style="--c:${s.c}">${art(s.id)}${esc(s.en)}</h2>`;
+    if (!mods.length) return hd + `<div class="item off"><div class="sub">Конспекты появятся после загрузки</div></div>`;
+    return hd + `<div class="list" style="--c:${s.c}">${mods.map(x => {
+      const pos = NP[s.id + ':' + x.n];
+      return `<button class="item" data-a="note" data-s="${s.id}" data-n="${x.n}"><div class="h"><span class="tag ct">LM${String(x.n).padStart(2,'0')}</span><b style="font-size:15.5px">${esc(x.title)}</b></div>${pos ? `<div class="bar"><b style="width:${Math.round(pos.p * 100)}%;background:var(--c)"></b></div>` : ''}</button>`;
+    }).join('')}</div>`;
+  }).join('');
+};
+V.note = async v => {
+  setTop('LM' + String(v.n).padStart(2,'0'), {right:`<button class="ib" data-a="toc" aria-label="Оглавление">${IC.list}</button><button class="ib" data-a="fs" aria-label="Размер шрифта">${IC.aa}</button>`});
+  const d = await loadN(v.s, v.n);
+  const mod = manNow[v.s].modules.find(x => x.n === v.n);
+  let hi = 0;
+  const body = d.blocks.map(b => {
+    const sh = b.shade ? ' shade' : '';
+    if (b.t === 'h2') return `<h2 id="h${hi++}">${b.h}</h2>`;
+    if (b.t === 'h3') return `<h3 id="h${hi++}">${b.h}</h3>`;
+    if (b.t === 'img') return `<div class="fig${b.color ? ' color' : ''}${sh}"><img src="${b.src}" style="--w:${b.w}" alt="" loading="lazy" data-a="zoom"></div>`;
+    if (b.t === 'table') return `<div class="scroll${sh}">${b.h}</div>`;
+    return `<p class="${b.li ? 'li' : ''}${sh}">${b.li ? '• ' : ''}${b.h}</p>`;
+  }).join('');
+  return `<div style="--c:${SC(v.s)}"><span class="tag ct">LM${String(v.n).padStart(2,'0')} · ${esc(sname(v.s))}</span><h1 class="ntitle">${esc(d.title)}</h1></div><article class="note" style="--c:${SC(v.s)}">${body}</article>
+  ${mod.q ? `<div style="margin:28px 0"><button class="btn p" style="width:100%" data-a="mod" data-s="${v.s}" data-n="${v.n}">Вопросы по модулю · ${mod.q}</button></div>` : ''}`;
+};
+let npT = 0;
+AFTER.note = v => {
+  const key = v.s + ':' + v.n, pos = NP[key];
+  if (v._y == null && pos) window.scrollTo(0, pos.y);
+};
+addEventListener('scroll', () => {
+  const v = stack[stack.length - 1]; if (!v || v.name !== 'note') return;
+  clearTimeout(npT);
+  npT = setTimeout(() => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    NP[v.s + ':' + v.n] = {y: scrollY, p: h > 0 ? Math.min(1, scrollY / h) : 1}; LS.set('cfa.np', NP);
+  }, 300);
+}, {passive: true});
+
+// ---------- stats ----------
+V.stats = () => {
+  setTop('Статистика');
+  const keys = allKeys(), st = stat(keys);
+  const subj = AVAILABLE.filter(s => manNow[s] && keysOf(s).length).map(s => {
+    const rows = manNow[s].modules.filter(m => m.q).map(m => {
+      const t = stat(keysOf(s, m.n));
+      return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="h" style="display:flex;gap:8px;align-items:baseline"><span class="tag">${mlab(s, m.n)}</span><span style="flex:1;font-size:14.5px">${esc(m.title)}</span><span class="n sub">${t.acc == null ? '—' : t.acc + '%'}</span></div>${barHTML(t)}</div>`;
+    }).join('');
+    return `<h2 class="sec">${esc(sname(s))}</h2><div class="item">${rows}</div>`;
+  }).join('');
+  const ex = Object.values(P.ex);
+  const sync = {local:'только на этом устройстве', wait:'подключаюсь…', ok:'синхронизируется между устройствами', err:'ошибка синхронизации, данные сохранены на устройстве'}[syncState];
+  return `<div class="kv"><span>Вопросов в банке</span><span>${st.n}</span></div>
+  <div class="kv"><span>Пройдено хотя бы раз</span><span>${st.seen}</span></div>
+  <div class="kv"><span>Верно в последней попытке</span><span>${st.ok}</span></div>
+  <div class="kv"><span>Точность по всем попыткам</span><span>${st.acc == null ? '—' : st.acc + '%'}</span></div>
+  <div class="kv"><span>Пробных экзаменов</span><span>${ex.length}${ex.length ? ' · лучший ' + Math.max(...ex.map(e => pct(e.c, e.n))) + '%' : ''}</span></div>
+  <div class="kv"><span>Прогресс</span><span>${sync}</span></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>верно</span><span><i style="background:var(--bad)"></i>неверно</span><span><i style="background:var(--line)"></i>не решали</span></div>
+  ${subj}
+  <h2 class="sec">Оформление</h2><div style="margin-top:-8px">${themeList()}</div>
+  <h2 class="sec">Перенос прогресса</h2><p class="sub" style="margin-top:-4px">Чтобы перенести ответы на другое устройство или в новую версию файла: скопируйте код здесь и вставьте его там.</p>
+  <div class="row"><button class="btn w" data-a="pexp">Скопировать прогресс</button><button class="btn w" data-a="pimp">Вставить прогресс</button></div>
+  <div style="margin:28px 0 8px"><button class="btn" style="width:100%;color:var(--bad)" data-a="reset">Сбросить прогресс</button></div>`;
+};
+
+// ---------- sheet, zoom, toast ----------
+function sheet(html) { const s = $('#sheet'); s.querySelector('.in').innerHTML = html; s.classList.add('on'); }
+const closeSheet = () => $('#sheet').classList.remove('on');
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
+$('#zclose').addEventListener('click', () => $('#zoom').classList.remove('on'));
+
+// ---------- actions ----------
+const A = {
+  back, retry: render,
+  tab: el => tab(el.dataset.t),
+  subj: el => go('subj', {s: el.dataset.s}),
+  mod: el => go('mod', {s: el.dataset.s, n: +el.dataset.n}),
+  note: el => go('note', {s: el.dataset.s, n: +el.dataset.n}),
+  resume: () => go('quiz'),
+  quick: () => {
+    const ks = allKeys(), nw = shuffle(ks.filter(k => !P.q[k])), ms = shuffle(ks.filter(isMist)), rest = shuffle(ks.filter(k => P.q[k] && !isMist(k)));
+    startSession({title: '20 случайных', keys: shuffle([...ms.slice(0, 6), ...nw, ...rest].slice(0, 20))});
+  },
+  bm: () => go('bm'),
+  bmrun: () => startSession({title: 'Избранное', keys: allKeys(true).filter(isBm)}),
+  run: el => {
+    const v = stack[stack.length - 1], s = el.dataset.s || v.s, kind = el.dataset.k;
+    const base = kind.startsWith('subj') ? keysOf(s) : keysOf(s, v.n);
+    const lm = v.n != null ? mlab(s, v.n) : '';
+    const map = {
+      'subj-all': [sname(s), shuffle(base)], 'subj-new': ['Новые вопросы', shuffle(base.filter(k => !P.q[k]))], 'subj-mist': ['Ошибки', shuffle(base.filter(isMist))],
+      'mod-seq': [lm + ' по порядку', base], 'mod-rand': [lm + ' вперемешку', shuffle(base)], 'mod-new': [lm + ' · новые', base.filter(k => !P.q[k])], 'mod-mist': [lm + ' · ошибки', base.filter(isMist)]
+    };
+    const [title, keys] = map[kind]; startSession({title, keys});
+  },
+  runat: el => { const v = stack[stack.length - 1]; startSession({title: mlab(v.s, v.n) + ' по порядку', keys: keysOf(v.s, v.n), at: +el.dataset.i}); },
+  ans: el => {
+    const L = el.dataset.l, k = S.keys[S.idx];
+    if (S.mode === 'exam') { S.ans[S.idx] = L; saveS(); render(); return; }
+    if (S.rev[S.idx] || S.done) return;
+    S.ans[S.idx] = L; S.rev[S.idx] = 1; S.just = S.idx; record(k, L === QIDX[k].ans); saveP(); saveS(); render();
+  },
+  next: () => { if (S.idx < S.keys.length - 1) { S.idx++; saveS(); window.scrollTo(0, 0); render(); } else finish(); },
+  prev: () => { if (S.idx > 0) { S.idx--; saveS(); window.scrollTo(0, 0); render(); } },
+  jump: el => { S.idx = +el.dataset.i; saveS(); window.scrollTo(0, 0); render(); },
+  finish: () => {
+    const left = S.keys.length - Object.keys(S.ans).length;
+    if (S.mode === 'exam' && left) sheet(`<h3>Завершить экзамен?</h3><p class="sub">Без ответа осталось ${left} — они будут засчитаны как неверные.</p><div class="row"><button class="btn w" data-a="sheetclose">Вернуться</button><button class="btn p w" data-a="finishok">Завершить</button></div>`);
+    else finish();
+  },
+  finishok: () => { closeSheet(); finish(); },
+  sheetclose: closeSheet,
+  results: () => { restore(h => !h.stack.some(x => x.name === 'results')); },
+  quit: () => {
+    if (S && S.mode === 'exam' && !S.done) { sheet(`<h3>Выйти из экзамена?</h3><p class="sub">Экзамен сохранится, его можно будет продолжить с главной. Таймер продолжит идти.</p><div class="row"><button class="btn w" data-a="sheetclose">Остаться</button><button class="btn d w" data-a="quitok">Выйти</button></div>`); return; }
+    A.quitok();
+  },
+  quitok: () => { closeSheet(); clearInterval(tick); restore(h => h.stack.some(x => x.name === 'quiz' || x.name === 'results')); },
+  review: el => { S.done = true; S.idx = +el.dataset.i; saveS(); go('quiz'); },
+  redo: () => { const ks = S.keys.filter((k, i) => S.ans[i] !== QIDX[k].ans); startSession({title: 'Перерешать ошибки', keys: ks}); },
+  bmk: () => { const k = S.keys[S.idx]; P.bm[k] = {on: !isBm(k), t: Date.now()}; saveP(); toast(isBm(k) ? 'Добавлено в избранное' : 'Убрано из избранного'); render(); },
+  qnote: () => { const m = KMOD[S.keys[S.idx]]; go('note', {s: m.subj, n: m.n}); },
+  exs: el => { const s = el.dataset.s; EX.subs = EX.subs.includes(s) ? EX.subs.filter(x => x !== s) : [...EX.subs, s]; if (!EX.subs.length) EX.subs = [s]; LS.set('cfa.exs', EX); render(); },
+  exn: el => { EX.n = +el.dataset.n; LS.set('cfa.exs', EX); render(); },
+  ext: el => { EX.timer = el.dataset.v === '1'; LS.set('cfa.exs', EX); render(); },
+  exgo: () => {
+    const pool = EX.subs.flatMap(s => keysOf(s));
+    // spread across modules: round-robin over shuffled modules
+    const byM = {}; shuffle(pool).forEach(k => { const m = KMOD[k]; (byM[m.subj + m.n] = byM[m.subj + m.n] || []).push(k); });
+    const lists = shuffle(Object.values(byM)), keys = [];
+    const n = Math.min(EX.n, pool.length);
+    while (keys.length < n) for (const l of lists) { if (l.length && keys.length < n) keys.push(l.pop()); }
+    startSession({mode: 'exam', title: 'Экзамен · ' + n, keys: shuffle(keys), limit: EX.timer ? n * SEC_PER_Q : 0});
+  },
+  mistall: () => startSession({title: 'Работа над ошибками', keys: shuffle(allKeys(true).filter(isMist))}),
+  mistmod: el => startSession({title: 'Ошибки ' + mlab(el.dataset.s, el.dataset.n), keys: keysOf(el.dataset.s, +el.dataset.n).filter(isMist)}),
+  toc: () => {
+    const hs = [...document.querySelectorAll('.note h2,.note h3')];
+    sheet(`<h3>Оглавление</h3><div class="toc">${hs.map(h => `<button class="${h.tagName === 'H3' ? 's' : ''}" data-a="tocgo" data-id="${h.id}">${esc(h.textContent)}</button>`).join('')}</div>`);
+  },
+  tocgo: el => { closeSheet(); document.getElementById(el.dataset.id)?.scrollIntoView(); },
+  themes: () => sheet(`<h3>Тема оформления</h3>${themeList()}`),
+  theme: el => {
+    UI.th = el.dataset.v; LS.set('cfa.ui', UI); applyTheme();
+    if ($('#sheet').classList.contains('on')) $('#sheet .in').innerHTML = `<h3>Тема оформления</h3>${themeList()}`;
+    const v = stack[stack.length - 1]; if (v) v._y = scrollY; render();
+  },
+  fs: () => { UI.fs = (UI.fs + 1) % 3; LS.set('cfa.ui', UI); const v = stack[stack.length - 1]; v._y = scrollY; render(); },
+  zoom: el => { const z = $('#zoom'), img = z.querySelector('img'); img.src = el.src; img.style.width = Math.round(parseFloat(el.style.getPropertyValue('--w')) * 1.8) + 'px'; z.classList.add('on'); },
+  reset: () => sheet(`<h3>Сбросить весь прогресс?</h3><p class="sub">Удалятся ответы, ошибки, избранное и история экзаменов на всех устройствах. Это нельзя отменить.</p><div class="row"><button class="btn w" data-a="sheetclose">Отмена</button><button class="btn w" style="background:var(--bad);color:#fff;border-color:var(--bad)" data-a="resetok">Сбросить</button></div>`),
+  pexp: () => {
+    const code = JSON.stringify(P);
+    sheet(`<h3>Код прогресса</h3><p class="sub">Скопируйте весь текст и вставьте его на другом устройстве: Статистика → «Вставить прогресс».</p><textarea id="pcode" readonly rows="6" style="width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);padding:10px;background:var(--card);color:var(--ink)">${esc(code)}</textarea><div class="row" style="margin-top:10px"><button class="btn w" data-a="sheetclose">Закрыть</button><button class="btn p w" data-a="pcopy">Скопировать</button></div>`);
+  },
+  pcopy: async () => {
+    const t = $('#pcode');
+    try { await navigator.clipboard.writeText(t.value); toast('Скопировано'); }
+    catch (e) { t.focus(); t.select(); try { document.execCommand('copy'); toast('Скопировано'); } catch (e2) { toast('Выделите текст и скопируйте вручную'); } }
+  },
+  pimp: () => sheet(`<h3>Вставить прогресс</h3><p class="sub">Вставьте код, скопированный на другом устройстве. Ответы объединятся с текущими, ничего не потеряется.</p><textarea id="pin" rows="6" style="width:100%;font:16px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);padding:10px;background:var(--card);color:var(--ink)"></textarea><div class="row" style="margin-top:10px"><button class="btn w" data-a="sheetclose">Отмена</button><button class="btn p w" data-a="pimpok">Загрузить</button></div>`),
+  pimpok: () => {
+    try {
+      const d = JSON.parse($('#pin').value.trim());
+      if (!d || typeof d.q !== 'object') throw 0;
+      P = merge(P, {q: d.q || {}, bm: d.bm || {}, ex: d.ex || {}}); saveP(); closeSheet(); toast('Прогресс загружен'); render();
+    } catch (e) { toast('Не похоже на код прогресса'); }
+  },
+  resetok: () => { P = {v:1, q:{}, bm:{}, ex:{}}; S = null; LS.set('cfa.s', null); LS.set('cfa.p', P); if (REF) { remoteSeen = remoteSeen === null ? null : '__'; REF.set(P).catch(() => {}); } closeSheet(); toast('Прогресс сброшен'); render(); }
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const nb = e.target.closest('#nav button'); if (nb) return;
+  const f = A[t.dataset.a]; if (f) { e.preventDefault(); f(t); }
+});
+document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
+addEventListener('keydown', e => {
+  if (!document.body.classList.contains('quiz') || !S) return;
+  if (e.key === 'ArrowRight') A.next(); else if (e.key === 'ArrowLeft') A.prev();
+  else if (/^[abcABC]$/.test(e.key)) { const b = document.querySelector(`.opt[data-l="${e.key.toUpperCase()}"]`); if (b && !b.disabled) A.ans(b); }
+});
+
+// ---------- boot ----------
+async function start(d) {
+  await loadMans(); indexMan();
+  const ok = s => s && V[s.name];
+  stack = (d && Array.isArray(d.stack) && d.stack.every(ok)) ? d.stack : [{name:'home'}];
+  hist = (d && Array.isArray(d.hist)) ? d.hist.filter(h => h && Array.isArray(h.stack) && h.stack.every(ok)) : [];
+  if (stack.some(x => x.name === 'quiz' || x.name === 'results') && !S) stack = [{name:'home'}];
+  render();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
+}
+</script>
+</body>
+</html>
