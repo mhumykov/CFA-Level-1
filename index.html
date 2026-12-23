@@ -29,15 +29,22 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #top{padding-top:calc(10px + env(safe-area-inset-top))}
-#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
-#lock form{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
-#lock .lg{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block}
-#lock h1{font-size:21px;margin:0 0 4px}#lock p{color:var(--mute);margin:0 0 18px;font-size:15px}
-#lock input{width:100%;font:inherit;font-size:18px;letter-spacing:.06em;text-align:center;padding:13px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
-#lock input:focus{border-color:var(--acc)}
-#lock button{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
-#lock button:disabled{opacity:.6}
-#lock .er{color:var(--bad);min-height:22px;margin:10px 0 0;font-size:14.5px}
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;padding:24px 18px calc(24px + env(safe-area-inset-bottom));overflow:auto}
+.gate .card{width:100%;max-width:400px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;text-align:center}
+.gate .lg{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block}
+.gate h1{font-size:21px;margin:0 0 6px}.gate p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.gate input{width:100%;font:inherit;font-size:17px;text-align:center;padding:13px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
+.gate #lockpw{letter-spacing:.06em}.gate input:focus{border-color:var(--acc)}
+.gate form button{width:100%;margin-top:10px;padding:14px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+.gate button:disabled{opacity:.6}
+.gate .er{color:var(--bad);min-height:20px;margin:8px 0 0;font-size:14.5px}
+.gate .acc{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:14px 16px;margin-bottom:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:left;font-size:16.5px}
+.gate .acc span{color:var(--mute);font-size:13.5px;text-align:right}
+.gate .or{font-size:12.5px;color:var(--mute);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.08em}
+.gate .mu{color:var(--mute)}.gate .sm{font-size:13.5px;margin:12px 0 0}
+.gate ol.st{text-align:left;padding-left:22px;margin:0 0 16px;font-size:14.5px;line-height:1.45}.gate ol.st li{margin:7px 0}
+.gate a{color:var(--acc);font-weight:600}
+.gate .ln{margin-top:10px;color:var(--mute);font-size:15px;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -56,12 +63,7 @@ h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
 #nav .bd{position:absolute;top:4px;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:10.5px;border-radius:9px;padding:0 5px;line-height:16px}
 body.quiz #nav{display:none}
 </style>
-<div id="lock" hidden><form autocomplete="off">
-<img class="lg" src="icon-192.png" alt="">
-<h1>CFA Level I</h1><p>Введите пароль. Телефон запомнит его, и больше спрашивать не будет.</p>
-<input id="lockpw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль">
-<button type="submit">Открыть</button><div class="er" role="alert"></div>
-</form></div>
+<div id="gate" class="gate" hidden></div>
 <header id="top"><div class="t">CFA Level I</div></header>
 <main id="main"><p style="color:var(--mute)">Загрузка…</p></main>
 <nav id="nav">
@@ -253,6 +255,7 @@ details.th[open]{padding-bottom:8px}
 .rl .m{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:13px}
 .rl .m.ok{background:var(--ok)}.rl .m.no{background:var(--bad)}.rl .m.na{background:var(--mute)}
 .rl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib.av span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .kv span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin:6px 0 0}
@@ -263,48 +266,241 @@ details.th[open]{padding-bottom:8px}
 <div id="zoom"><button class="ib" id="zclose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt=""></div>
 
 <script>
-window.__K = (() => {
-  const SALT = Uint8Array.from(atob("qRe0NnvT93uOSKOIl3emnQ=="), c => c.charCodeAt(0)), ITER = 300000, SK = 'cfa.k';
-  const te = new TextEncoder();
-  async function check(key) {
-    const r = await fetch('data/k.bin', {cache: 'no-cache'}); const b = await r.arrayBuffer();
-    await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
-    return key;
+// Gate for the GitHub Pages build: site password -> account -> boot the app.
+// Progress of each account is kept, encrypted with the site key, on the `progress` branch of the repo
+// (one orphan commit that is force-updated, so history does not grow).
+(() => {
+const REPO = 'mhumykov/CFA-Level-1', BR = 'progress', API = 'https://api.github.com/repos/' + REPO;
+const SALT = Uint8Array.from(atob('qRe0NnvT93uOSKOIl3emnQ=='), c => c.charCodeAt(0)), ITER = 300000;
+const te = new TextEncoder();
+const LSg = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const LSs = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+try { const th = (JSON.parse(LSg('cfa.ui') || '{}') || {}).th; if (th && th !== 'auto') document.documentElement.dataset.theme = th; } catch (e) {}
+
+// ---- crypto ----
+const b64e = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const b64d = s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+const imp = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', true, ['decrypt', 'encrypt']);
+const gz = async (u8, pack) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(pack ? new CompressionStream('gzip') : new DecompressionStream('gzip'))).arrayBuffer());
+async function encS(key, str) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, await gz(te.encode(str), 1)));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return b64e(out);
+}
+async function decS(key, b64) {
+  const b = b64d(b64);
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
+  return JSON.parse(new TextDecoder().decode(await gz(new Uint8Array(pt), 0)));
+}
+async function accId(name) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode('cfa:' + name.trim().toLowerCase())));
+  return [...h.slice(0, 6)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+// ---- GitHub ----
+async function gh(path, {method = 'GET', body, tok, raw} = {}) {
+  const h = {'Accept': raw ? 'application/vnd.github.raw' : 'application/vnd.github+json'};
+  if (tok) h.Authorization = 'Bearer ' + tok;
+  if (body) h['Content-Type'] = 'application/json';
+  const r = await fetch(API + path, {method, headers: h, body: body && JSON.stringify(body), cache: 'no-store'});
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return raw ? r.text() : r.json();
+}
+const getFile = (path, tok) => gh('/contents/' + path + '?ref=' + BR, {tok, raw: 1}).catch(e => { if (e.status === 404) return null; throw e; });
+async function putFiles(t, files) {
+  let base = null, exists = true;
+  try { const ref = await gh('/git/ref/heads/' + BR, {tok: t}); base = (await gh('/git/commits/' + ref.object.sha, {tok: t})).tree.sha; }
+  catch (e) { if (e.status !== 404) throw e; exists = false; }
+  const tree = await gh('/git/trees', {method: 'POST', tok: t, body: {...(base ? {base_tree: base} : {}), tree: Object.entries(files).map(([path, content]) => ({path, mode: '100644', type: 'blob', content}))}});
+  const c = await gh('/git/commits', {method: 'POST', tok: t, body: {message: 'save', tree: tree.sha, parents: []}});
+  if (exists) await gh('/git/refs/heads/' + BR, {method: 'PATCH', tok: t, body: {sha: c.sha, force: true}});
+  else await gh('/git/refs', {method: 'POST', tok: t, body: {ref: 'refs/heads/' + BR, sha: c.sha}});
+}
+
+// ---- overlay ----
+const gate = document.getElementById('gate');
+function panel(html) { gate.innerHTML = '<div class="card">' + html + '</div>'; gate.hidden = false; gate.scrollTop = 0; return gate.firstChild; }
+const hide = () => { gate.hidden = true; gate.innerHTML = ''; };
+const busy = (bt, on, txt) => { bt.disabled = on; if (txt) bt.textContent = txt; };
+
+// ---- 1. site password ----
+async function check(key) {
+  const r = await fetch('data/k.bin', {cache: 'no-cache'}); const b = await r.arrayBuffer();
+  await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12));
+  return key;
+}
+async function unlock() {
+  const s = LSg('cfa.k');
+  if (s) {
+    try {
+      const k = await imp(b64d(s));
+      try { return await check(k); }
+      catch (e) { if (!e || e.name !== 'OperationError') return k; }      // network trouble: trust the saved key
+    } catch (e) {}
   }
-  const imp = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', true, ['decrypt']);
-  return new Promise(async res => {
-    let s = null; try { s = localStorage.getItem(SK); } catch (e) {}
-    if (s) {
-      try {
-        const k = await imp(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
-        try { res(await check(k)); return; }
-        catch (e) { if (!e || e.name !== 'OperationError') { res(k); return; } }   // network trouble: trust the saved key
-      } catch (e) {}
+  const el = panel(`<img class="lg" src="icon-192.png" alt=""><h1>CFA Level I</h1><p>Введите пароль. Устройство запомнит его, и больше спрашивать не будет.</p>
+    <form autocomplete="off"><input id="lockpw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль">
+    <button type="submit">Открыть</button></form><div class="er" role="alert"></div>`);
+  const f = el.querySelector('form'), inp = el.querySelector('input'), er = el.querySelector('.er'), bt = el.querySelector('button');
+  setTimeout(() => inp.focus(), 50);
+  return new Promise(res => f.addEventListener('submit', async e => {
+    e.preventDefault(); er.textContent = '';
+    const pw = inp.value.toLowerCase().replace(/[^a-z]/g, '');
+    if (!pw) { er.textContent = 'Введите пароль'; return; }
+    busy(bt, true, 'Проверяю…');
+    try {
+      const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const bits = new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: SALT, iterations: ITER}, base, 256));
+      const key = await check(await imp(bits));
+      LSs('cfa.k', b64e(bits)); hide(); res(key);
+    } catch (e) {
+      er.textContent = e && e.name === 'OperationError' ? 'Неверный пароль' : 'Нет связи — проверьте интернет и попробуйте снова';
+      busy(bt, false, 'Открыть');
     }
-    const box = document.getElementById('lock'), f = box.querySelector('form'), inp = box.querySelector('input'), er = box.querySelector('.er'), bt = box.querySelector('button');
-    box.hidden = false; setTimeout(() => inp.focus(), 50);
-    f.addEventListener('submit', async e => {
-      e.preventDefault(); er.textContent = '';
-      const pw = inp.value.toLowerCase().replace(/[^a-z]/g, '');
-      if (!pw) { er.textContent = 'Введите пароль'; return; }
-      bt.disabled = true; bt.textContent = 'Проверяю…';
-      try {
-        const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
-        const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: SALT, iterations: ITER}, base, 256);
-        const key = await check(await imp(bits));
-        try { localStorage.setItem(SK, btoa(String.fromCharCode(...new Uint8Array(bits)))); } catch (e) {}
-        box.hidden = true; res(key);
-      } catch (e) {
-        er.textContent = e && e.name === 'OperationError' ? 'Неверный пароль' : 'Нет связи — проверьте интернет и попробуйте снова';
-        bt.disabled = false; bt.textContent = 'Открыть';
-      }
+  }));
+}
+
+// ---- 2. account ----
+let KEY = null, tok = LSg('cfa.gh');
+async function refreshTok() {             // the GitHub key is stored encrypted on the progress branch: any device with the password gets it
+  try {
+    const s = await getFile('sync.bin', null); if (!s) return false;
+    const t = (await decS(KEY, s)).t;
+    if (t && t !== tok) { tok = t; LSs('cfa.gh', t); return true; }
+  } catch (e) {}
+  return false;
+}
+const qn = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'вопрос' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вопроса' : 'вопросов');
+async function pickAccount() {
+  const el = panel(`<img class="lg" src="icon-192.png" alt=""><h1>Учётная запись</h1><p>Выберите свою или создайте новую: прогресс будет храниться в ней.</p>
+    <div class="accs"><p class="mu">Загружаю…</p></div>
+    <form class="nw" autocomplete="off"><input name="n" maxlength="30" placeholder="Имя, например «Миша»" aria-label="Имя новой учётной записи"><button type="submit">Создать учётную запись</button></form>
+    <div class="er" role="alert"></div>
+    ${tok ? '' : '<p class="mu sm">Сохранение в облако пока не подключено, поэтому прогресс будет только на этом устройстве. Подключить его можно потом в «Статистике».</p>'}`);
+  let list = []; try { list = JSON.parse(LSg('cfa.accs') || '[]'); } catch (e) {}
+  try {
+    const t = await gh('/git/trees/' + BR + '?recursive=1', {tok});
+    const files = (t.tree || []).filter(x => /^p\/[0-9a-f]+\.bin$/.test(x.path));
+    const got = await Promise.all(files.map(async f => {
+      try { const o = await decS(KEY, await getFile(f.path, tok)); return {id: f.path.slice(2, -4), name: o.n, cnt: Object.keys((o.p || {}).q || {}).length}; }
+      catch (e) { return null; }
+    }));
+    for (const a of got.filter(Boolean)) { const i = list.findIndex(x => x.id === a.id); if (i >= 0) list[i] = {...list[i], ...a}; else list.push(a); }
+  } catch (e) {}
+  const box = el.querySelector('.accs'), er = el.querySelector('.er');
+  box.innerHTML = list.length
+    ? list.map((a, i) => `<button class="acc" data-i="${i}"><b>${esc(a.name)}</b><span>${a.cnt != null ? 'решено ' + qn(a.cnt) : 'на этом устройстве'}</span></button>`).join('') + '<div class="or">или новая</div>'
+    : '';
+  return new Promise(res => {
+    const done = a => {
+      const acc = {id: a.id, name: a.name};
+      const l = list.filter(x => x.id !== acc.id).map(x => ({id: x.id, name: x.name})); l.unshift(acc);
+      LSs('cfa.accs', JSON.stringify(l)); LSs('cfa.acc', JSON.stringify(acc)); hide(); res(acc);
+    };
+    box.addEventListener('click', e => { const b = e.target.closest('.acc'); if (b) done(list[+b.dataset.i]); });
+    el.querySelector('.nw').addEventListener('submit', async e => {
+      e.preventDefault();
+      const n = e.target.n.value.trim().replace(/\s+/g, ' ');
+      if (!n) { er.textContent = 'Введите имя'; return; }
+      done({id: await accId(n), name: n});
     });
   });
-})();
+}
+function migrate(acc) {                   // progress saved before accounts existed goes to the first account on this device
+  if (LSg('cfa.mig')) return;
+  const old = LSg('cfa.p');
+  if (old && !LSg('cfa.p.' + acc.id)) { LSs('cfa.p.' + acc.id, old); const s = LSg('cfa.s'); if (s) LSs('cfa.s.' + acc.id, s); }
+  LSs('cfa.mig', '1');
+}
+
+// ---- 3. progress file of the account ----
+const st = {last: 0, err: null, loaded: false};
+function makeRef(acc) {
+  const path = 'p/' + acc.id + '.bin', fl = new Set();
+  let lastW = 0, lastL = 0;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { fl.forEach(f => f()); fl.clear(); } });
+  const call = async f => { try { return await f(tok); } catch (e) { if (e.status === 401 && await refreshTok()) return await f(tok); throw e; } };
+  return {
+    delay: 4000,
+    onSnapshot(cb, onErr) {
+      const load = async () => {
+        lastL = Date.now();
+        try {
+          const txt = await call(t => getFile(path, t));
+          st.err = null; st.loaded = true;
+          if (txt == null) cb({exists: false, metadata: {fromCache: false}, data: () => null});
+          else { const o = await decS(KEY, txt); cb({exists: true, metadata: {}, data: () => o.p}); }
+        } catch (e) { st.err = e.status === 401 ? 'auth' : 'net'; onErr && onErr(e); }
+      };
+      load();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastL > 20000) load(); });
+    },
+    async set(data) {
+      const wait = 45000 - (Date.now() - lastW);      // at most one save per 45 s (GitHub limits), right away when the app is hidden
+      if (wait > 0 && !document.hidden) await new Promise(r => { const f = () => { clearTimeout(t); fl.delete(f); r(); }; const t = setTimeout(f, wait); fl.add(f); });
+      lastW = Date.now();
+      const b = await encS(KEY, JSON.stringify({n: acc.name, p: data, t: Date.now()}));
+      try { await call(t => putFiles(t, {[path]: b})); st.last = Date.now(); st.err = null; }
+      catch (e) { st.err = e.status === 401 ? 'auth' : 'net'; throw e; }
+    }
+  };
+}
+
+// ---- 4. connecting GitHub (once; other devices pick the key up after the password) ----
+function connect() {
+  const el = panel(`<h1>Сохранение в облако</h1>
+    <p>Прогресс будет храниться в вашем репозитории GitHub <b>CFA-Level-1</b> в зашифрованном виде и подтягиваться на любом устройстве. Ключ нужен один раз: на других устройствах он подключится сам после пароля.</p>
+    <ol class="st">
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a>.</li>
+      <li><b>Token name</b> — например, cfa-sync. <b>Expiration</b> — самый долгий срок.</li>
+      <li><b>Repository access</b> → Only select repositories → <b>CFA-Level-1</b>.</li>
+      <li><b>Permissions</b> → Repository permissions → <b>Contents</b> → Read and write.</li>
+      <li>Нажмите <b>Generate token</b>, скопируйте ключ и вставьте сюда.</li>
+    </ol>
+    <form autocomplete="off"><input name="t" placeholder="github_pat_…" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ключ GitHub"><button type="submit">Подключить</button></form>
+    <div class="er" role="alert"></div><button class="ln" type="button">Отмена</button>`);
+  const f = el.querySelector('form'), er = el.querySelector('.er'), bt = f.querySelector('button');
+  el.querySelector('.ln').addEventListener('click', hide);
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); er.textContent = '';
+    const t = f.t.value.trim();
+    if (!/^(github_pat_|ghp_)\w{20,}$/.test(t)) { er.textContent = 'Это не похоже на ключ GitHub: он начинается с github_pat_'; return; }
+    busy(bt, true, 'Подключаю…');
+    try {
+      await putFiles(t, {'sync.bin': await encS(KEY, JSON.stringify({t}))});
+      LSs('cfa.gh', t); location.reload();
+    } catch (e) {
+      er.textContent = e.status === 401 ? 'Ключ не подошёл: проверьте, что скопировали его целиком'
+        : e.status === 403 || e.status === 404 || e.status === 422 ? 'У ключа нет права записи в CFA-Level-1: проверьте пункты 3 и 4'
+        : 'Нет связи с GitHub, попробуйте ещё раз';
+      busy(bt, false, 'Подключить');
+    }
+  });
+}
+
+// ---- boot ----
+window.__K = unlock();
+window.__BOOT = window.__K.then(async key => {
+  KEY = key;
+  if (!tok) await refreshTok();
+  let acc = null; try { acc = JSON.parse(LSg('cfa.acc')); } catch (e) {}
+  if (!acc || !acc.id) acc = await pickAccount();
+  migrate(acc);
+  window.__ACC = acc;
+  if (tok) window.__SYNC = Promise.resolve(makeRef(acc));
+  const hm = t => new Date(t).toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+  window.__ACCT = {
+    name: acc.name, sync: !!tok, connect,
+    status: () => !tok ? 'не подключено' : st.err === 'auth' ? 'ключ GitHub недействителен' : st.err ? 'нет связи, сохраню позже' : st.last ? 'сохранено в ' + hm(st.last) : st.loaded ? 'включено' : 'подключаюсь…',
+    switch: () => { LSs('cfa.acc', null); location.reload(); }
+  };
+});
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+})();
 </script>
 <script>
-{
+window.__BOOT.then(() => {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS = {
@@ -344,7 +540,8 @@ const MAN = {}, QC = {}, QIDX = {}, NC = {};
 const sname = id => (SUBJ.find(s => s.id === id) || {}).en || id;
 
 // ---------- progress ----------
-let P = LS.get('cfa.p', null) || {v:1, q:{}, bm:{}, ex:{}};
+const PFX = window.__ACC ? '.' + window.__ACC.id : '';    // per-account storage in the GitHub build
+let P = LS.get('cfa.p' + PFX, null) || {v:1, q:{}, bm:{}, ex:{}};
 let UI = LS.get('cfa.ui', {fs:1});
 // colour themes: auto follows the device; paper = warm light for long reading; midnight = deep blue dark
 const THEMES = [
@@ -362,12 +559,12 @@ function applyTheme() {
 }
 const themeList = () => THEMES.map(([id, name, d, b, c2]) => `<button class="thm ${(UI.th || 'auto') === id ? 'on' : ''}" data-a="theme" data-v="${id}"><span class="sw" style="--b:${b};--c2:${c2}"><i></i></span><div><b>${name}</b><span class="sub">${d}</span></div>${(UI.th || 'auto') === id ? '<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</button>`).join('');
 applyTheme();
-let S = LS.get('cfa.s', null);
+let S = LS.get('cfa.s' + PFX, null);
 let NP = LS.get('cfa.np', {});
 let stack = [];
 let syncState = 'local';
-const saveP = () => { LS.set('cfa.p', P); pushRemote(); };
-const saveS = () => LS.set('cfa.s', S);
+const saveP = () => { LS.set('cfa.p' + PFX, P); pushRemote(); };
+const saveS = () => LS.set('cfa.s' + PFX, S);
 function record(key, ok) {
   const e = P.q[key] || {a:0, r:0, s:0};
   e.a++; if (ok) { e.r++; e.s++; } else e.s = 0;
@@ -387,27 +584,33 @@ function merge(a, b) {
   const ids = Object.keys(out.ex).sort().slice(0, -40); ids.forEach(i => delete out.ex[i]);
   return out;
 }
+async function doPush() {
+  pushT = 0;
+  const body = JSON.stringify(P);
+  if (body === remoteSeen) return;
+  if (writing) { again = true; return; }
+  writing = true;
+  try { await REF.set(JSON.parse(body)); remoteSeen = body; syncState = 'ok'; }
+  catch (e) { syncState = 'err'; }
+  writing = false;
+  if (again) { again = false; pushRemote(); }
+}
 function pushRemote() {
   if (!REF || remoteSeen === null) return;
   clearTimeout(pushT);
-  pushT = setTimeout(async () => {
-    const body = JSON.stringify(P);
-    if (body === remoteSeen) return;
-    if (writing) { again = true; return; }
-    writing = true;
-    try { await REF.set(JSON.parse(body)); remoteSeen = body; syncState = 'ok'; }
-    catch (e) { syncState = 'err'; }
-    writing = false;
-    if (again) { again = false; pushRemote(); }
-  }, 1200);
+  pushT = setTimeout(doPush, REF.delay || 1200);
 }
+addEventListener('visibilitychange', () => { if (document.hidden && pushT) { clearTimeout(pushT); doPush(); } });
 (async () => {
   try {
-    if (!window.claude || !window.claude.use) return;
-    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-    if (!db || !user) return;
-    const id = await user.id(); if (!id) return;
-    REF = db.doc('data/users/' + id + '/progress');
+    if (window.__SYNC) { REF = await window.__SYNC; if (!REF) return; }      // GitHub build: account progress file
+    else {
+      if (!window.claude || !window.claude.use) return;
+      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db || !user) return;
+      const id = await user.id(); if (!id) return;
+      REF = db.doc('data/users/' + id + '/progress');
+    }
     syncState = 'wait';
     REF.onSnapshot(snap => {
       if (!snap.exists && snap.metadata && snap.metadata.fromCache) return;
@@ -415,7 +618,7 @@ function pushRemote() {
       const merged = r ? merge(P, r) : P;
       remoteSeen = r ? JSON.stringify(r) : '';
       const changed = JSON.stringify(merged) !== JSON.stringify(P);
-      P = merged; LS.set('cfa.p', P); syncState = 'ok';
+      P = merged; LS.set('cfa.p' + PFX, P); syncState = 'ok';
       pushRemote();
       if (changed && !document.body.classList.contains('quiz')) render();
     }, () => { syncState = 'err'; });
@@ -535,8 +738,12 @@ const V = {};
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 function barHTML(st) { return `<div class="bar"><i style="width:${pct(st.seen, st.n)}%"></i><b style="width:${pct(st.ok, st.n)}%"></b></div>`; }
 
+const AC = window.__ACCT;
+const acctHTML = () => AC ? `<div class="kv"><span>Вы вошли как</span><span><b>${esc(AC.name)}</b></span></div>
+  <div class="kv"><span>Сохранение в облако</span><span>${esc(AC.status())}</span></div>
+  <div class="row" style="margin-top:12px"><button class="btn w" data-a="acsw">Сменить учётную запись</button><button class="btn w" data-a="acsync">${AC.sync ? 'Переподключить GitHub' : 'Подключить сохранение'}</button></div>` : '';
 V.home = () => {
-  setTop('CFA Level I', {right: `<button class="ib" data-a="themes" aria-label="Тема оформления">${IC.pal}</button>`});
+  setTop('CFA Level I', {right: (AC ? `<button class="ib av" data-a="acct" aria-label="Учётная запись: ${esc(AC.name)}"><span>${esc([...AC.name][0].toUpperCase())}</span></button>` : '') + `<button class="ib" data-a="themes" aria-label="Тема оформления">${IC.pal}</button>`});
   const keys = allKeys(), st = stat(keys), mc = allKeys(true).filter(isMist).length, bm = allKeys(true).filter(isBm).length;
   // progress ring: one arc per subject, sized by its share of the bank; filled part = correct answers
   const R = 52, C = 2 * Math.PI * R, live = AVAILABLE.filter(s => manNow[s] && keysOf(s).length);
@@ -814,6 +1021,7 @@ V.stats = () => {
   <div class="kv"><span>Пробных экзаменов</span><span>${ex.length}${ex.length ? ' · лучший ' + Math.max(...ex.map(e => pct(e.c, e.n))) + '%' : ''}</span></div>
   <div class="kv"><span>Прогресс</span><span>${sync}</span></div>
   <div class="legend"><span><i style="background:var(--ok)"></i>верно</span><span><i style="background:var(--bad)"></i>неверно</span><span><i style="background:var(--line)"></i>не решали</span></div>
+  ${AC ? `<h2 class="sec">Учётная запись</h2>${acctHTML()}` : ''}
   ${subj}
   <h2 class="sec">Оформление</h2><div style="margin-top:-8px">${themeList()}</div>
   <h2 class="sec">Перенос прогресса</h2><p class="sub" style="margin-top:-4px">Чтобы перенести ответы на другое устройство или в новую версию файла: скопируйте код здесь и вставьте его там.</p>
@@ -899,6 +1107,9 @@ const A = {
   },
   tocgo: el => { closeSheet(); document.getElementById(el.dataset.id)?.scrollIntoView(); },
   themes: () => sheet(`<h3>Тема оформления</h3>${themeList()}`),
+  acct: () => sheet(`<h3>Учётная запись</h3>${acctHTML()}`),
+  acsw: () => AC && AC.switch(),
+  acsync: () => { closeSheet(); AC && AC.connect(); },
   theme: el => {
     UI.th = el.dataset.v; LS.set('cfa.ui', UI); applyTheme();
     if ($('#sheet').classList.contains('on')) $('#sheet .in').innerHTML = `<h3>Тема оформления</h3>${themeList()}`;
@@ -924,7 +1135,7 @@ const A = {
       P = merge(P, {q: d.q || {}, bm: d.bm || {}, ex: d.ex || {}}); saveP(); closeSheet(); toast('Прогресс загружен'); render();
     } catch (e) { toast('Не похоже на код прогресса'); }
   },
-  resetok: () => { P = {v:1, q:{}, bm:{}, ex:{}}; S = null; LS.set('cfa.s', null); LS.set('cfa.p', P); if (REF) { remoteSeen = remoteSeen === null ? null : '__'; REF.set(P).catch(() => {}); } closeSheet(); toast('Прогресс сброшен'); render(); }
+  resetok: () => { P = {v:1, q:{}, bm:{}, ex:{}}; S = null; LS.set('cfa.s' + PFX, null); LS.set('cfa.p' + PFX, P); if (REF) { remoteSeen = remoteSeen === null ? null : '__'; REF.set(P).catch(() => {}); } closeSheet(); toast('Прогресс сброшен'); render(); }
 };
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a]'); if (!t) return;
@@ -949,7 +1160,7 @@ async function start(d) {
 }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
-}
+});
 </script>
 </body>
 </html>
