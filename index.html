@@ -256,6 +256,13 @@ details.th[open]{padding-bottom:8px}
 .rl .m.ok{background:var(--ok)}.rl .m.no{background:var(--bad)}.rl .m.na{background:var(--mute)}
 .rl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ib.av span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.exq{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:-4px 0 4px}.exq span{display:inline-flex;align-items:center;gap:6px}.exq i{width:8px;height:8px;border-radius:50%;background:var(--c)}.exq b{color:var(--ink)}
+.nsl{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--shade);text-align:left;font-size:14.5px;color:var(--mute)}
+.nsl svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round}.nsl b{color:var(--ink);font-weight:600}
+.note .hl{background:color-mix(in srgb,var(--c,#ff4f00) 13%,transparent);box-shadow:-8px 0 0 color-mix(in srgb,var(--c,#ff4f00) 13%,transparent),8px 0 0 color-mix(in srgb,var(--c,#ff4f00) 13%,transparent);transition:background 1.6s,box-shadow 1.6s}
+.note h2.hl,.note h3.hl{border-radius:8px 8px 0 0}.note .hl.hlo{background:transparent;box-shadow:none}
+.expl p.op{margin:12px 0 0}.expl p.op:first-of-type{margin-top:4px}.cx.co p.op{margin:0 0 10px}
+.expl b.lok{color:var(--ok)}.expl b.lno{color:var(--bad)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .kv span:last-child{font-variant-numeric:tabular-nums;color:var(--mute)}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin:6px 0 0}
@@ -739,6 +746,9 @@ const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 function barHTML(st) { return `<div class="bar"><i style="width:${pct(st.seen, st.n)}%"></i><b style="width:${pct(st.ok, st.n)}%"></b></div>`; }
 
 const AC = window.__ACCT;
+// link from an answered question to the notes section that explains it
+const nsLink = (q, mod) => q.ns != null && manNow[mod.subj]?.modules.find(x => x.n === mod.n)?.notes
+  ? `<button class="nsl" data-a="qnote"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>В конспекте: <b>${/^[A-Z0-9][^]*[^.:;,]$/.test(q.nt || '') && q.nt.length < 75 ? esc(q.nt) : 'раздел по этой теме'}</b></span></button>` : '';
 const acctHTML = () => AC ? `<div class="kv"><span>Вы вошли как</span><span><b>${esc(AC.name)}</b></span></div>
   <div class="kv"><span>Сохранение в облако</span><span>${esc(AC.status())}</span></div>
   <div class="row" style="margin-top:12px"><button class="btn w" data-a="acsw">Сменить учётную запись</button><button class="btn w" data-a="acsync">${AC.sync ? 'Переподключить GitHub' : 'Подключить сохранение'}</button></div>` : '';
@@ -845,9 +855,9 @@ V.quiz = async () => {
   if (shown) {
     const ok = mine === q.ans;
     after = (mine ? `<div class="verdict ${ok ? 'ok' : 'no'}${S.just === S.idx ? ' just' : ''}"><svg viewBox="0 0 24 24">${ok ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 7l10 10M17 7 7 17"/>'}</svg>${ok ? 'Верно' : 'Неверно — правильный ответ ' + q.ans}</div>` : `<div class="verdict no">Без ответа — правильный ответ ${q.ans}</div>`) +
-      (q.cx ? `<div class="expl"><h4>Разбор <span class="by">Claude</span></h4>${q.kc ? '<p class="kc">В исходном файле нет ответов — правильный вариант определил Claude.</p>' : ''}${q.ka ? `<p class="kc">В источнике отмечен вариант ${q.ka}, но это ошибка ключа — засчитывается ${q.ans}.</p>` : ''}<div class="cx">${q.cx}</div>` +
-        (q.expl && q.expl.length ? `<details class="th"><summary>Исходное объяснение (Kaplan)</summary>${blocks(q.expl)}</details>` : '') + `<div class="los">${esc(q.los)}</div>`
-      : `<div class="expl"><h4>Разбор${q.src === 'k' ? ' <span class="by">Kaplan</span>' : ''}</h4>${blocks(q.expl)}<div class="los">${esc(q.los)}</div>`) +
+      (q.cx ? `<div class="expl"><h4>Разбор <span class="by">Claude</span></h4>${q.kc ? '<p class="kc">В исходном файле нет ответов — правильный вариант определил Claude.</p>' : ''}${q.ka ? `<p class="kc">В источнике отмечен вариант ${q.ka}, но это ошибка ключа — засчитывается ${q.ans}.</p>` : ''}${q.co ? coHTML(q) : `<div class="cx">${q.cx}</div>`}` +
+        (q.expl && q.expl.length ? `<details class="th"><summary>Исходное объяснение (Kaplan)</summary>${blocks(q.expl)}</details>` : '') + `<div class="los">${esc(q.los)}</div>` + nsLink(q, mod)
+      : `<div class="expl"><h4>Разбор${q.src === 'k' ? ' <span class="by">Kaplan</span>' : ''}</h4>${blocks(q.expl)}<div class="los">${esc(q.los)}</div>` + nsLink(q, mod)) +
       (q.th && q.th.length ? `<details class="th"><summary>Теория по этому LOS</summary>${blocks(q.th)}</details>` : '') + `</div>`;
   }
   const last = S.idx === S.keys.length - 1;
@@ -874,11 +884,13 @@ AFTER.quiz = () => {
     upd(); tick = setInterval(upd, 1000);
   }
 };
+// per-option explanation: one paragraph per option, in order A, B, C
+const coHTML = q => `<div class="cx co">${Object.keys(q.co).sort().map(L => `<p class="op"><b class="${L === q.ans ? 'lok' : 'lno'}">${L} is ${L === q.ans ? 'correct' : 'incorrect'}.</b> ${q.co[L]}</p>`).join('')}</div>`;
 function blocks(list) {
   return (list || []).map(b => {
     if (b.t === 'img') return `<div class="fig"><img src="${b.src}" style="--w:${b.w}" alt="формула или таблица" data-a="zoom"></div>`;
     if (b.tbl) return `<div class="tw">${b.h}</div>`;
-    return `<p${b.li ? ' class="li"' : b.ind ? ' class="ind"' : ''}>${b.h}</p>`;
+    return `<p${b.op ? ' class="op"' : b.li ? ' class="li"' : b.ind ? ' class="ind"' : ''}>${b.h}</p>`;
   }).join('');
 }
 function finish(auto) {
@@ -917,6 +929,26 @@ V.results = async () => {
 
 // ---------- exam setup ----------
 let EX = LS.get('cfa.exs', {subs: AVAILABLE.slice(), n: 30, timer: true});
+// Official CFA Level I topic weights, 2027 curriculum (cfainstitute.org, Level I exam page): midpoints of the published ranges
+const TOPIC_W = {ethics: 12.5, quant: 12.5, econ: 7.5, fsa: 12.5, corp: 7.5, equity: 12.5, fi: 12.5, deriv: 7.5, alt: 7.5, pm: 10};
+const TPRI = ['ethics', 'fsa', 'equity', 'fi', 'quant', 'pm', 'econ', 'corp', 'deriv', 'alt'];   // tie-break for equal remainders
+function exQuota(subs, n) {             // questions per topic: largest remainder, capped by what the bank has
+  const cap = Object.fromEntries(subs.map(s => [s, keysOf(s).length]));
+  const q = Object.fromEntries(subs.map(s => [s, 0]));
+  let left = Math.min(n, subs.reduce((a, s) => a + cap[s], 0));
+  while (left > 0) {
+    const open = subs.filter(s => q[s] < cap[s]); if (!open.length) break;
+    const W = open.reduce((a, s) => a + (TOPIC_W[s] || 7.5), 0);
+    const raw = open.map(s => [s, left * (TOPIC_W[s] || 7.5) / W]);
+    let given = 0;
+    raw.forEach(([s, r]) => { const f = Math.min(Math.floor(r), cap[s] - q[s]); q[s] += f; given += f; });
+    raw.sort((a, b) => (b[1] % 1) - (a[1] % 1) || TPRI.indexOf(a[0]) - TPRI.indexOf(b[0]));
+    for (const [s] of raw) { if (given >= left) break; if (q[s] < cap[s]) { q[s]++; given++; } }
+    if (!given) break;
+    left -= given;
+  }
+  return q;
+}
 V.exam = () => {
   setTop('Пробный экзамен');
   const subs = SUBJ.filter(s => AVAILABLE.includes(s.id) && manNow[s.id] && keysOf(s.id).length);
@@ -930,6 +962,8 @@ V.exam = () => {
   <h2 class="sec">Предметы</h2><div class="chips">${subs.map(s => `<button class="chip sch ${EX.subs.includes(s.id) ? 'on' : ''}" style="--c:${s.c}" data-a="exs" data-s="${s.id}">${esc(s.en)}</button>`).join('')}</div>
   <p class="sub">Остальные предметы появятся, когда будут добавлены их банки вопросов.</p>
   <h2 class="sec">Количество вопросов</h2><div class="chips">${counts.map(c => `<button class="chip ${c === EX.n ? 'on' : ''}" data-a="exn" data-n="${c}">${c}</button>`).join('')}</div>
+  <p class="sub">Темы — в пропорциях настоящего экзамена (официальные веса CFA Level I, программа 2027 года), внутри темы — поровну по модулям:</p>
+  <div class="exq">${(q => SUBJ.filter(s => q[s.id]).map(s => `<span style="--c:${s.c}"><i></i>${esc(s.sh)} <b>${q[s.id]}</b></span>`).join(''))(exQuota(EX.subs, n))}</div>
   <h2 class="sec">Таймер</h2><div class="chips"><button class="chip ${EX.timer ? 'on' : ''}" data-a="ext" data-v="1">${Math.round(n * SEC_PER_Q / 60)} мин</button><button class="chip ${EX.timer ? '' : 'on'}" data-a="ext" data-v="0">Без таймера</button></div>
   <div style="margin-top:22px"><button class="btn p" style="width:100%" data-a="exgo" ${pool ? '' : 'disabled'}>Начать экзамен · ${n} вопросов</button></div>
   ${hist ? `<h2 class="sec">Прошлые попытки</h2><div>${hist}</div>` : ''}`;
@@ -989,6 +1023,18 @@ V.note = async v => {
 };
 let npT = 0;
 AFTER.note = v => {
+  if (v.sec != null && !v._sj) {          // opened from a question: go to the section that explains it
+    v._sj = 1;
+    const h = document.getElementById('h' + v.sec);
+    if (h) {
+      const sec = [h]; let e = h.nextElementSibling;
+      while (e && !/^H[23]$/.test(e.tagName)) { sec.push(e); e = e.nextElementSibling; }
+      h.scrollIntoView({block: 'start'});
+      sec.forEach(x => x.classList.add('hl'));
+      setTimeout(() => sec.forEach(x => x.classList.add('hlo')), 2600);
+      return;
+    }
+  }
   const key = v.s + ':' + v.n, pos = NP[key];
   if (v._y == null && pos) window.scrollTo(0, pos.y);
 };
@@ -1086,17 +1132,19 @@ const A = {
   review: el => { S.done = true; S.idx = +el.dataset.i; saveS(); go('quiz'); },
   redo: () => { const ks = S.keys.filter((k, i) => S.ans[i] !== QIDX[k].ans); startSession({title: 'Перерешать ошибки', keys: ks}); },
   bmk: () => { const k = S.keys[S.idx]; P.bm[k] = {on: !isBm(k), t: Date.now()}; saveP(); toast(isBm(k) ? 'Добавлено в избранное' : 'Убрано из избранного'); render(); },
-  qnote: () => { const m = KMOD[S.keys[S.idx]]; go('note', {s: m.subj, n: m.n}); },
+  qnote: () => { const k = S.keys[S.idx], m = KMOD[k], q = QIDX[k]; go('note', {s: m.subj, n: m.n, sec: q && q.ns != null ? q.ns : null}); },
   exs: el => { const s = el.dataset.s; EX.subs = EX.subs.includes(s) ? EX.subs.filter(x => x !== s) : [...EX.subs, s]; if (!EX.subs.length) EX.subs = [s]; LS.set('cfa.exs', EX); render(); },
   exn: el => { EX.n = +el.dataset.n; LS.set('cfa.exs', EX); render(); },
   ext: el => { EX.timer = el.dataset.v === '1'; LS.set('cfa.exs', EX); render(); },
   exgo: () => {
     const pool = EX.subs.flatMap(s => keysOf(s));
-    // spread across modules: round-robin over shuffled modules
-    const byM = {}; shuffle(pool).forEach(k => { const m = KMOD[k]; (byM[m.subj + m.n] = byM[m.subj + m.n] || []).push(k); });
-    const lists = shuffle(Object.values(byM)), keys = [];
-    const n = Math.min(EX.n, pool.length);
-    while (keys.length < n) for (const l of lists) { if (l.length && keys.length < n) keys.push(l.pop()); }
+    const n = Math.min(EX.n, pool.length), quota = exQuota(EX.subs, n), keys = [];
+    // topics by official weights; inside a topic, round-robin over its shuffled modules
+    for (const s of EX.subs) {
+      const byM = {}; shuffle(keysOf(s)).forEach(k => { const m = KMOD[k]; (byM[m.n] = byM[m.n] || []).push(k); });
+      const lists = shuffle(Object.values(byM)); let got = 0;
+      while (got < quota[s] && lists.some(l => l.length)) for (const l of lists) { if (l.length && got < quota[s]) { keys.push(l.pop()); got++; } }
+    }
     startSession({mode: 'exam', title: 'Экзамен · ' + n, keys: shuffle(keys), limit: EX.timer ? n * SEC_PER_Q : 0});
   },
   mistall: () => startSession({title: 'Работа над ошибками', keys: shuffle(allKeys(true).filter(isMist))}),
