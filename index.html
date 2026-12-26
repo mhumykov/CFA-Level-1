@@ -271,6 +271,535 @@ details.th[open]{padding-bottom:8px}
 
 <div id="sheet"><div class="in"></div></div>
 <div id="zoom"><button class="ib" id="zclose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt=""></div>
+<!--CALC-->
+<style>
+#calc{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;z-index:15;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.18);padding:4px 10px calc(10px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation;animation:cup .22s ease-out}
+@keyframes cup{from{transform:translateY(40px);opacity:0}}
+#calc .chd{display:flex;align-items:center;gap:2px;height:38px}
+#calc .cttl{flex:1;text-align:left;height:38px;font-weight:600;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;padding-left:2px}
+#calc .cttl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+#calc .cib{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--mute)}
+#calc .cib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#calc.min .cmn svg{transform:rotate(180deg)}
+#calc .cdisp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px 12px 4px;margin-bottom:8px}
+#calc .cind{display:flex;gap:9px;height:13px;font-size:9.5px;line-height:13px;font-weight:700;letter-spacing:.07em;color:var(--acc)}
+#calc .crow{display:flex;align-items:baseline;gap:4px;height:40px}
+#calc .clab{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}
+#calc .cstar{color:var(--acc);font-weight:700;font-size:15px}
+#calc .cnum{flex:1;text-align:right;font-size:31px;line-height:40px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;user-select:text;-webkit-user-select:text}
+#calc .cnum.sm{font-size:24px}
+#calc .cnum.err{color:var(--bad)}
+#calc .ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#calc .ky{height:clamp(30px,4.3vh,40px);border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:2px;transition:transform .06s,filter .06s}
+#calc .ky small{font-size:8.5px;font-weight:600;color:var(--mute);height:9px;letter-spacing:.02em;white-space:nowrap}
+#calc .ky b{font-size:15px;font-weight:600}
+#calc .ky.dg b{font-size:17px;font-weight:500}
+#calc .ky.op,#calc .ky.fn,#calc .ky.tv{background:var(--shade)}
+#calc .ky.tv b{font-weight:700}
+#calc .ky[data-k=onoff] b{font-size:12.5px}
+#calc .ky.cp b{color:var(--acc);font-weight:700}
+#calc .ky.sn{background:var(--acc);border-color:var(--acc)}#calc .ky.sn b{color:#fff}
+#calc .ky.eq{grid-row:span 2;height:auto;background:var(--ink);border-color:var(--ink)}#calc .ky.eq b{color:var(--bg);font-size:22px}#calc .ky.eq small{color:var(--bg);opacity:.7}
+#calc .ky:active{transform:scale(.94);filter:brightness(.9)}
+#calc.sec .ky small{color:var(--acc);font-weight:800}
+#calc.sec .ky:not(.n2):not(.sn) b{opacity:.4}
+#calc.sec .ky.n2:not(.sn){opacity:.45}
+#calc.min .ckeys,#calc.min .chelp{display:none}
+#calc.min .cdisp{margin-bottom:2px;cursor:pointer}
+#calc .chelp{max-height:min(56vh,440px);overflow:auto;font-size:13.5px;line-height:1.45;padding:0 2px 4px;user-select:text;-webkit-user-select:text}
+#calc .chelp h5{font-size:13px;margin:10px 0 2px;font-weight:700}
+#calc .chelp p{margin:0 0 4px}
+#calc .chelp .cnote{color:var(--mute)}
+.ib.calcon{color:var(--acc);background:var(--accs)}
+body.calcon #main{padding-bottom:calc(var(--calch,0px) + 20px)}
+body.calcon .qbar{bottom:var(--calch,0px)}
+body.calcon:not(.calcmin) .qbar{position:relative;bottom:auto}
+@media (min-width:900px){
+#calc{left:auto;right:20px;bottom:20px;margin:0;width:340px;border-radius:20px;border-bottom:1px solid var(--line);padding-bottom:10px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+#calc .ky{height:42px}
+body.calcon .qbar{position:sticky;bottom:0}
+body.calcon #main{margin-left:max(0px,calc((100vw - 760px - 380px) / 2));margin-right:380px;padding-bottom:110px}
+}
+</style>
+<script>
+/*BA-ENGINE*/
+// Financial calculator engine with BA II Plus key logic (chain mode by default).
+// Pure logic: press(key) changes state, view() describes the display.
+function makeBA(saved, onSave) {
+  const DEF = () => ({tvm: {N: 0, IY: 0, PV: 0, PMT: 0, FV: 0, PY: 1, CY: 1, BGN: false}, mem: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    cf0: 0, cfs: [], npvI: 0, npv: 0, irr: 0, data: [], smode: 'LIN', xp: 0, yp: 0,
+    icv: {nom: 0, eff: 0, cy: 1}, pch: {old: 0, nw: 0, pc: 0, pd: 1}, am: {p1: 1, p2: 1}, dec: 2, chn: true, x: 0, ans: 0});
+  let M = DEF();
+  if (saved && typeof saved === 'object') {
+    const d = DEF();
+    for (const k in d) if (saved[k] != null) M[k] = (d[k] && typeof d[k] === 'object' && !Array.isArray(d[k])) ? Object.assign(d[k], saved[k]) : saved[k];
+    if (!Array.isArray(M.mem) || M.mem.length !== 10) M.mem = d.mem;
+    if (!Array.isArray(M.cfs)) M.cfs = []; if (!Array.isArray(M.data)) M.data = [];
+  }
+  let entry = null, sec = false, inv = false, pend = null, cpt = false, err = null, lastOp = false;
+  let lv = [{v: [], o: []}], lab = '', star = false, ws = null, wi = 0, wsVar = true, rst = false;
+  const wstar = {};
+  const E = c => { throw 'Error ' + c; };
+  const r13 = v => { if (!isFinite(v) || Math.abs(v) >= 1e100) E(1); return v === 0 ? 0 : Number(v.toPrecision(13)); };
+  const isInt = v => Math.abs(v - Math.round(v)) < 1e-9;
+  const top = () => lv[lv.length - 1];
+  const resetExpr = () => { lv = [{v: [], o: []}]; lastOp = false; };
+  const setX = v => { M.x = r13(v); entry = null; };
+  function cur() {
+    if (entry != null) return Number(entry === '-' ? 0 : entry) || 0;
+    if (ws && wsVar) { const d = vars()[wi]; if (d && d.get && !d.text) { const g = d.get(); if (typeof g === 'number' && isFinite(g)) return g; } }
+    return M.x;
+  }
+  // ---------- arithmetic ----------
+  const fact = n => { if (n < 0 || !isInt(n) || n > 69) E(2); let r = 1; for (let i = 2; i <= Math.round(n); i++) r *= i; return r; };
+  function apply(a, op, b) {
+    switch (op) {
+      case '+': return a + b; case '-': return a - b; case '*': return a * b;
+      case '/': if (b === 0) E(2); return a / b;
+      case '^': { const r = Math.pow(a, b); if (isNaN(r)) E(2); return r; }
+      case 'rt': { if (b === 0) E(2); const r = Math.pow(a, 1 / b); if (isNaN(r)) E(2); return r; }
+      case 'P': if (!isInt(a) || !isInt(b) || b < 0 || a < b) E(2); return fact(a) / fact(a - b);
+      case 'C': if (!isInt(a) || !isInt(b) || b < 0 || a < b) E(2); return fact(a) / (fact(b) * fact(a - b));
+    }
+  }
+  const prec = op => M.chn ? 1 : ({'+': 1, '-': 1, '*': 2, '/': 2}[op] || 3);
+  function reduce(L) { const b = L.v.pop(), a = L.v.pop(), op = L.o.pop(); L.v.push(r13(apply(a, op, b))); }
+  function binop(op) {
+    const L = top();
+    if (lastOp && L.o.length) { L.o[L.o.length - 1] = op; return; }
+    L.v.push(cur());
+    while (L.o.length && prec(L.o[L.o.length - 1]) >= prec(op)) reduce(L);
+    if (L.v.length > 8) E(3);
+    L.o.push(op); setX(L.v[L.v.length - 1]); lastOp = true; wsVar = false;
+  }
+  function evalAll() {
+    let val = cur();
+    for (;;) { const L = top(); L.v.push(val); while (L.o.length) reduce(L); val = L.v.pop(); if (lv.length > 1) lv.pop(); else break; }
+    resetExpr(); return val;
+  }
+  function equals() { const v = evalAll(); setX(v); M.ans = M.x; wsVar = false; }
+  function lparen() { if (lv.length >= 15) E(3); lv.push({v: [], o: []}); entry = null; lastOp = false; }
+  function rparen() {
+    if (lv.length === 1) return;
+    const L = top(); L.v.push(cur()); while (L.o.length) reduce(L);
+    const val = L.v.pop(); lv.pop(); setX(val); lastOp = false; wsVar = false;
+  }
+  function unary(f) { const v = r13(f(cur())); setX(v); lastOp = false; wsVar = false; }
+  function percent() {
+    const L = top(); let v = cur();
+    const op = L.o[L.o.length - 1];
+    v = (L.o.length && (op === '+' || op === '-')) ? L.v[L.v.length - 1] * v / 100 : v / 100;
+    setX(v); lastOp = false; wsVar = false;
+  }
+  function digit(d) {
+    if (entry == null) entry = d === '.' ? '0.' : d;
+    else {
+      if (d === '.' && entry.includes('.')) return;
+      if (d !== '.' && entry.replace(/[-.]/g, '').length >= 10) return;
+      if (entry === '0' || entry === '-0') entry = entry.slice(0, -1) + (d === '.' ? '0.' : d);
+      else entry += d;
+    }
+    lastOp = false; wsVar = false; star = false; if (!ws) lab = '';
+  }
+  function neg() {
+    if (entry != null) entry = entry.startsWith('-') ? entry.slice(1) : '-' + entry;
+    else { setX(-cur()); wsVar = false; }
+  }
+  // ---------- TVM ----------
+  const iper = () => { const t = M.tvm; return Math.pow(1 + t.IY / (100 * t.CY), t.CY / t.PY) - 1; };
+  function fTVM(i) {
+    const t = M.tvm, s = t.BGN ? 1 : 0;
+    if (Math.abs(i) < 1e-13) return t.PV + t.PMT * t.N + t.FV;
+    const v = Math.pow(1 + i, -t.N);
+    return t.PV + t.PMT * (1 + i * s) * (1 - v) / i + t.FV * v;
+  }
+  function root(f, grid) {
+    const pts = grid.map(x => [x, f(x)]).filter(p => !isNaN(p[1]));
+    let best = null;
+    const near = (a, b) => !best || Math.abs((a + b) / 2) < Math.abs((best[0] + best[1]) / 2);
+    for (let k = 0; k < pts.length; k++) {
+      const [a, fa] = pts[k];
+      if (fa === 0) { if (near(a, a)) best = [a, a]; continue; }
+      if (k + 1 < pts.length) { const [b, fb] = pts[k + 1]; if (fb !== 0 && Math.sign(fa) !== Math.sign(fb) && near(a, b)) best = [a, b]; }
+    }
+    if (!best) E(5);
+    let [a, b] = best; if (a === b) return a;
+    let fa = f(a);
+    for (let k = 0; k < 400 && b - a > 1e-15 * Math.max(1, Math.abs(a)); k++) {
+      const m = (a + b) / 2, fm = f(m);
+      if (fm === 0) return m;
+      if (Math.sign(fm) === Math.sign(fa)) { a = m; fa = fm; } else b = m;
+    }
+    return (a + b) / 2;
+  }
+  const RGRID = [-0.9999, -0.999, -0.99, -0.95, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.25, -0.2, -0.15, -0.1, -0.07, -0.05, -0.03, -0.02, -0.01, -0.005, -0.001, 0, 0.001, 0.0025, 0.005, 0.0075, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.125, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1, 1.5, 2, 3, 5, 10, 25, 100, 1000];
+  function solveTVM(k) {
+    const t = M.tvm, s = t.BGN ? 1 : 0;
+    if (k === 'IY') {
+      if (t.N <= 0) E(5);
+      let i;
+      if (t.PMT === 0) { if (t.PV === 0) E(5); const r = -t.FV / t.PV; if (r <= 0) E(5); i = Math.pow(r, 1 / t.N) - 1; }
+      else i = root(fTVM, RGRID);
+      const v = 100 * t.CY * (Math.pow(1 + i, t.PY / t.CY) - 1);
+      if (!isFinite(v)) E(5); return v;
+    }
+    const i = iper();
+    if (k === 'N') {
+      if (Math.abs(i) < 1e-13) { if (t.PMT === 0) E(5); return -(t.PV + t.FV) / t.PMT; }
+      const A = t.PMT * (1 + i * s) / i, q = (A - t.FV) / (A + t.PV);
+      if (!(q > 0) || !isFinite(q)) E(5);
+      const n = Math.log(q) / Math.log(1 + i); if (!isFinite(n)) E(5); return n;
+    }
+    const N = t.N;
+    if (Math.abs(i) < 1e-13) {
+      if (k === 'PV') return -(t.FV + t.PMT * N);
+      if (k === 'FV') return -(t.PV + t.PMT * N);
+      if (k === 'PMT') { if (N === 0) E(5); return -(t.PV + t.FV) / N; }
+    }
+    const v = Math.pow(1 + i, -N), a = (1 - v) / i, g = 1 + i * s;
+    if (k === 'PV') return -(t.PMT * g * a + t.FV * v);
+    if (k === 'FV') return -(t.PV + t.PMT * g * a) / v;
+    if (k === 'PMT') { if (a === 0) E(5); return -(t.PV + t.FV * v) / (g * a); }
+  }
+  function bal(n) {
+    const t = M.tvm, i = iper(), s = t.BGN ? 1 : 0;
+    if (Math.abs(i) < 1e-13) return t.PV + t.PMT * n;
+    const g = Math.pow(1 + i, n);
+    return t.PV * g + t.PMT * (1 + i * s) * (g - 1) / i;
+  }
+  // ---------- cash flows ----------
+  function npv(rate) {
+    if (rate <= -1) E(5);
+    let tot = M.cf0, t = 0;
+    for (const c of M.cfs) for (let k = 0; k < c.f; k++) { t++; tot += c.c / Math.pow(1 + rate, t); }
+    return tot;
+  }
+  function irr() {
+    const flows = [M.cf0, ...M.cfs.map(c => c.c)].filter(x => x !== 0);
+    if (!flows.some(x => x > 0) || !flows.some(x => x < 0)) E(5);
+    return 100 * root(npv, RGRID);
+  }
+  // ---------- statistics ----------
+  function stats() {
+    const P = M.data.filter(Boolean), md = M.smode;
+    if (!P.length) E(5);
+    if (md === '1-V') {
+      let n = 0, sx = 0, sxx = 0;
+      for (const p of P) { n += p.y; sx += p.y * p.x; sxx += p.y * p.x * p.x; }
+      if (n <= 0) E(5);
+      const mx = sx / n; let ss = 0; for (const p of P) ss += p.y * (p.x - mx) ** 2;
+      return {n, mx, Sx: n > 1 ? Math.sqrt(ss / (n - 1)) : NaN, px: Math.sqrt(ss / n), sx, sxx};
+    }
+    const tx = md === 'Ln' || md === 'PWR', ty = md === 'EXP' || md === 'PWR';
+    const X = P.map(p => { if (tx && p.x <= 0) E(2); return tx ? Math.log(p.x) : p.x; });
+    const Y = P.map(p => { if (ty && p.y <= 0) E(2); return ty ? Math.log(p.y) : p.y; });
+    const n = X.length, sum = a => a.reduce((s, v) => s + v, 0);
+    const mx = sum(X) / n, my = sum(Y) / n;
+    let sxx = 0, syy = 0, sxy = 0;
+    for (let k = 0; k < n; k++) { sxx += (X[k] - mx) ** 2; syy += (Y[k] - my) ** 2; sxy += (X[k] - mx) * (Y[k] - my); }
+    let b = sxy / sxx, a = my - b * mx;
+    const r = sxy / Math.sqrt(sxx * syy);
+    if (md === 'EXP') { a = Math.exp(a); b = Math.exp(b); } else if (md === 'PWR') a = Math.exp(a);
+    return {n, mx, Sx: n > 1 ? Math.sqrt(sxx / (n - 1)) : NaN, px: Math.sqrt(sxx / n), my, Sy: n > 1 ? Math.sqrt(syy / (n - 1)) : NaN, py: Math.sqrt(syy / n),
+      a, b, r, sx: sum(X), sxx: sum(X.map(v => v * v)), sy: sum(Y), syy: sum(Y.map(v => v * v)), sxy: X.reduce((s, v, k) => s + v * Y[k], 0)};
+  }
+  function predict(x, inverse) {
+    const st = stats(), {a, b} = st, md = M.smode;
+    if (!inverse) return md === 'LIN' ? a + b * x : md === 'Ln' ? a + b * Math.log(x) : md === 'EXP' ? a * Math.pow(b, x) : a * Math.pow(x, b);
+    return md === 'LIN' ? (x - a) / b : md === 'Ln' ? Math.exp((x - a) / b) : md === 'EXP' ? Math.log(x / a) / Math.log(b) : Math.pow(x / a, 1 / b);
+  }
+  // ---------- worksheets ----------
+  const pad = n => String(n).padStart(2, '0');
+  const pos = v => { if (!(v > 0)) E(4); return v; };
+  const intIn = (v, lo, hi) => { if (!isInt(v) || v < lo || v > hi) E(4); return Math.round(v); };
+  const st = k => () => { const s = stats(); return s[k]; };
+  function vars() {
+    const t = M.tvm;
+    switch (ws) {
+      case 'PY': return [{l: 'P/Y', get: () => t.PY, set: v => { t.PY = pos(v); t.CY = t.PY; }}, {l: 'C/Y', get: () => t.CY, set: v => { t.CY = pos(v); }}];
+      case 'BGN': return [{text: () => t.BGN ? 'BGN' : 'END', tog: () => { t.BGN = !t.BGN; }}];
+      case 'AM': return [
+        {l: 'P1', get: () => M.am.p1, set: v => { M.am.p1 = intIn(v, 1, 9999); }, int: 1},
+        {l: 'P2', get: () => M.am.p2, set: v => { M.am.p2 = intIn(v, 1, 9999); }, int: 1},
+        {l: 'BAL', get: () => bal(M.am.p2)},
+        {l: 'PRN', get: () => bal(M.am.p2) - bal(M.am.p1 - 1)},
+        {l: 'INT', get: () => t.PMT * (M.am.p2 - M.am.p1 + 1) - (bal(M.am.p2) - bal(M.am.p1 - 1))}];
+      case 'CF': {
+        const L = [{l: 'CF0', get: () => M.cf0, set: v => { M.cf0 = v; }}];
+        const ng = Math.min(M.cfs.length + 1, 24);
+        for (let j = 0; j < ng; j++) {
+          const mk = () => (M.cfs[j] = M.cfs[j] || {c: 0, f: 1});
+          L.push({l: 'C' + pad(j + 1), g: j, get: () => M.cfs[j] ? M.cfs[j].c : 0, set: v => { mk().c = v; }});
+          L.push({l: 'F' + pad(j + 1), g: j, get: () => M.cfs[j] ? M.cfs[j].f : 1, set: v => { mk().f = intIn(v, 1, 9999); }});
+        }
+        return L;
+      }
+      case 'NPV': return [{l: 'I', get: () => M.npvI, set: v => { M.npvI = v; }}, {l: 'NPV', get: () => M.npv, cpt: () => (M.npv = npv(M.npvI / 100))}];
+      case 'IRR': return [{l: 'IRR', get: () => M.irr, cpt: () => (M.irr = irr())}];
+      case 'DATA': {
+        const L = [], np = Math.min(M.data.length + 1, 50);
+        for (let j = 0; j < np; j++) {
+          const mk = () => (M.data[j] = M.data[j] || {x: 0, y: 1});
+          L.push({l: 'X' + pad(j + 1), g: j, get: () => M.data[j] ? M.data[j].x : 0, set: v => { mk().x = v; }});
+          L.push({l: 'Y' + pad(j + 1), g: j, get: () => M.data[j] ? M.data[j].y : 1, set: v => { mk().y = v; }});
+        }
+        return L;
+      }
+      case 'STAT': {
+        const one = M.smode === '1-V';
+        const L = [{text: () => M.smode, tog: () => { const o = ['LIN', 'Ln', 'EXP', 'PWR', '1-V']; M.smode = o[(o.indexOf(M.smode) + 1) % o.length]; }},
+          {l: 'n', get: st('n')}, {l: 'x̄', get: st('mx')}, {l: 'Sx', get: st('Sx')}, {l: 'σx', get: st('px')}];
+        if (!one) L.push({l: 'ȳ', get: st('my')}, {l: 'Sy', get: st('Sy')}, {l: 'σy', get: st('py')}, {l: 'a', get: st('a')}, {l: 'b', get: st('b')}, {l: 'r', get: st('r')},
+          {l: "X'", get: () => M.xp, set: v => { M.xp = v; }, cpt: () => (M.xp = predict(M.yp, true))},
+          {l: "Y'", get: () => M.yp, set: v => { M.yp = v; }, cpt: () => (M.yp = predict(M.xp, false))});
+        L.push({l: 'Σx', get: st('sx')}, {l: 'Σx²', get: st('sxx')});
+        if (!one) L.push({l: 'Σy', get: st('sy')}, {l: 'Σy²', get: st('syy')}, {l: 'Σxy', get: st('sxy')});
+        return L;
+      }
+      case 'ICONV': {
+        const c = M.icv;
+        return [{l: 'NOM', get: () => c.nom, set: v => { c.nom = v; }, cpt: () => (c.nom = 100 * c.cy * (Math.pow(1 + c.eff / 100, 1 / c.cy) - 1))},
+          {l: 'EFF', get: () => c.eff, set: v => { c.eff = v; }, cpt: () => (c.eff = 100 * (Math.pow(1 + c.nom / (100 * c.cy), c.cy) - 1))},
+          {l: 'C/Y', get: () => c.cy, set: v => { c.cy = pos(v); }}];
+      }
+      case 'PCH': {
+        const c = M.pch;
+        return [{l: 'OLD', get: () => c.old, set: v => { c.old = v; }, cpt: () => (c.old = c.nw / Math.pow(1 + c.pc / 100, c.pd))},
+          {l: 'NEW', get: () => c.nw, set: v => { c.nw = v; }, cpt: () => (c.nw = c.old * Math.pow(1 + c.pc / 100, c.pd))},
+          {l: '%CH', get: () => c.pc, set: v => { c.pc = v; }, cpt: () => { if (!(c.nw / c.old > 0)) E(2); return (c.pc = 100 * (Math.pow(c.nw / c.old, 1 / c.pd) - 1)); }},
+          {l: '#PD', get: () => c.pd, set: v => { c.pd = v; }, cpt: () => { if (!(c.nw / c.old > 0)) E(2); return (c.pd = Math.log(c.nw / c.old) / Math.log(1 + c.pc / 100)); }}];
+      }
+      case 'FMT': return [{l: 'DEC', get: () => M.dec, set: v => { M.dec = intIn(v, 0, 9); }, int: 1},
+        {text: () => M.chn ? 'Chn' : 'AOS', tog: () => { M.chn = !M.chn; }}];
+      case 'MEM': return M.mem.map((_, j) => ({l: 'M' + j, get: () => M.mem[j], set: v => { M.mem[j] = v; }}));
+    }
+    return [];
+  }
+  function clearWs() {
+    const t = M.tvm;
+    ({CF: () => { M.cf0 = 0; M.cfs = []; }, NPV: () => { M.npvI = 0; M.npv = 0; }, IRR: () => { M.irr = 0; }, DATA: () => { M.data = []; }, STAT: () => { M.data = []; },
+      AM: () => { M.am = {p1: 1, p2: 1}; }, PY: () => { t.PY = 1; t.CY = 1; }, BGN: () => { t.BGN = false; }, ICONV: () => { M.icv = {nom: 0, eff: 0, cy: 1}; },
+      PCH: () => { M.pch = {old: 0, nw: 0, pc: 0, pd: 1}; }, MEM: () => { M.mem = M.mem.map(() => 0); }, FMT: () => { M.dec = 2; M.chn = true; }}[ws] || (() => {}))();
+    for (const k in wstar) if (k.startsWith(ws + ':')) delete wstar[k];
+    wi = 0; showVar();
+  }
+  function showVar() { wsVar = true; entry = null; resetExpr(); }
+  function openWs(name) { ws = name; wi = 0; showVar(); cpt = false; lab = ''; star = false; }
+  function quit() { ws = null; resetExpr(); setX(0); lab = ''; star = false; }
+  function delIns(del) {
+    if (ws !== 'CF' && ws !== 'DATA') return;
+    const d = vars()[wi]; if (!d || d.g == null) return;
+    const arr = ws === 'CF' ? M.cfs : M.data, cap = ws === 'CF' ? 24 : 50;
+    if (d.g >= arr.length) return;
+    if (del) arr.splice(d.g, 1);
+    else if (arr.length < cap) arr.splice(d.g, 0, ws === 'CF' ? {c: 0, f: 1} : {x: 0, y: 1});
+    const first = (ws === 'CF' ? 1 : 0) + 2 * d.g;
+    wi = Math.min(first, vars().length - 1); showVar();
+  }
+  // ---------- key dispatch ----------
+  const TV = {N: 'N', IY: 'I/Y', PV: 'PV', PMT: 'PMT', FV: 'FV'};
+  const SEC = {enter: 'set', up: 'del', down: 'ins', cpt: 'quit', ce: 'clrw', N: 'xpy', IY: 'wPY', PV: 'wAM', PMT: 'wBGN', FV: 'clrtvm',
+    7: 'wDATA', 8: 'wSTAT', 2: 'wICONV', 5: 'wPCH', 0: 'wMEM', '.': 'wFMT', neg: 'reset', '=': 'ans', ln: 'ex', '*': 'fact', '-': 'nPr', '+': 'nCr'};
+  function press(key) {
+    if (key === 'onoff') { entry = null; sec = inv = cpt = rst = false; pend = null; err = null; ws = null; resetExpr(); setX(0); lab = ''; star = false; save(); return; }
+    if (err) { if (key === 'ce') { err = null; setX(0); resetExpr(); sec = false; } return; }
+    if (rst) {
+      rst = false;
+      if (key === 'enter') { M = DEF(); for (const k in wstar) delete wstar[k]; ws = null; resetExpr(); setX(0); lab = 'RST'; save(); }
+      else if (key !== 'ce') press(key);
+      return;
+    }
+    if (key === '2nd') { sec = !sec; return; }
+    let k = key;
+    if (sec) { sec = false; if (SEC[key]) k = SEC[key]; }
+    if (k === 'INV') { inv = !inv; return; }
+    const wasInv = inv; inv = false;
+    try {
+      if (pend) {
+        const p = pend; pend = null;
+        if (/^\d$/.test(k)) { if (p === 'sto') { const v = cur(); M.mem[+k] = v; setX(v); } else setX(M.mem[+k]); lab = ''; star = false; wsVar = false; lastOp = false; save(); return; }
+        if (TV[k] && p === 'rcl') { ws = null; setX(M.tvm[k]); lab = TV[k]; star = false; save(); return; }
+      }
+      if (cpt && !TV[k]) cpt = false;
+      if (/^\d$/.test(k) || k === '.') return digit(k);
+      if (TV[k]) {
+        ws = null;
+        if (cpt) { cpt = false; resetExpr(); const v = solveTVM(k); M.tvm[k] = r13(v); setX(v); lab = TV[k]; star = true; }
+        else { const v = cur(); resetExpr(); M.tvm[k] = v; setX(v); lab = TV[k]; star = false; }
+        save(); return;
+      }
+      switch (k) {
+        case '+': case '-': case '*': case '/': binop(k); break;
+        case 'pow': binop(wasInv ? 'rt' : '^'); break;
+        case 'nPr': binop('P'); break; case 'nCr': binop('C'); break;
+        case '=': equals(); break;
+        case 'lp': lparen(); break; case 'rp': rparen(); break;
+        case 'pct': percent(); break;
+        case 'x2': unary(v => v * v); break;
+        case 'sqrt': unary(v => { if (v < 0) E(2); return Math.sqrt(v); }); break;
+        case 'rec': unary(v => { if (v === 0) E(2); return 1 / v; }); break;
+        case 'ln': if (wasInv) unary(Math.exp); else unary(v => { if (v <= 0) E(2); return Math.log(v); }); break;
+        case 'ex': unary(Math.exp); break;
+        case 'fact': unary(fact); break;
+        case 'neg': neg(); break;
+        case 'back': if (entry != null) { entry = entry.slice(0, -1); if (entry === '' || entry === '-') entry = '0'; } break;
+        case 'ce':
+          if (entry != null && entry !== '0') { entry = null; if (!(ws && wsVar)) M.x = 0; if (ws) wsVar = true; }
+          else if (ws && (!wsVar || lv.length > 1 || top().o.length)) showVar();
+          else if (ws) quit();
+          else { resetExpr(); setX(0); lab = ''; star = false; }
+          pend = null; cpt = false; break;
+        case 'sto': pend = 'sto'; break;
+        case 'rcl': pend = 'rcl'; break;
+        case 'ans': setX(M.ans); lastOp = false; wsVar = false; break;
+        case 'cpt':
+          if (ws) { const d = vars()[wi]; if (d && d.cpt) { if (lv.length > 1 || top().o.length) evalAll(); const v = d.cpt(); if (!isFinite(v)) E(5); wstar[ws + ':' + d.l] = 1; showVar(); } }
+          else cpt = true;
+          break;
+        case 'enter':
+          if (ws) { const d = vars()[wi]; if (d && d.set) { const v = (lv.length > 1 || top().o.length) ? evalAll() : cur(); d.set(r13(v)); delete wstar[ws + ':' + d.l]; showVar(); } }
+          break;
+        case 'set': if (ws) { const d = vars()[wi]; if (d && d.tog) { d.tog(); showVar(); } } break;
+        case 'up': case 'down': if (ws) { const n = vars().length; wi = (wi + (k === 'down' ? 1 : -1) + n) % n; showVar(); } break;
+        case 'del': delIns(true); break; case 'ins': delIns(false); break;
+        case 'quit': if (ws) quit(); break;
+        case 'clrw': if (ws) clearWs(); break;
+        case 'xpy': unary(v => v * M.tvm.PY); break;
+        case 'clrtvm': Object.assign(M.tvm, {N: 0, IY: 0, PV: 0, PMT: 0, FV: 0}); ws = null; resetExpr(); setX(0); lab = ''; star = false; break;
+        case 'cf': openWs('CF'); break; case 'npv': openWs('NPV'); break; case 'irr': openWs('IRR'); break;
+        case 'reset': rst = true; break;
+        default: if (k[0] === 'w') openWs(k.slice(1));
+      }
+    } catch (e) {
+      err = typeof e === 'string' ? e : 'Error'; entry = null; resetExpr(); cpt = false; pend = null;
+    }
+    save();
+  }
+  function save() { if (onSave) try { onSave(M); } catch (e) {} }
+  // ---------- display ----------
+  const commas = s => { const neg = s[0] === '-', b = neg ? s.slice(1) : s, [i, f] = b.split('.'); return (neg ? '-' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f != null ? '.' + f : ''); };
+  function fmt(v, asInt) {
+    if (typeof v !== 'number' || !isFinite(v)) return '—';
+    const dec = asInt ? 0 : M.dec, a = Math.abs(v);
+    const sci = () => { const [m, e] = v.toExponential(9).split('e'); return m.replace(/\.?0+$/, '') + 'E' + (+e); };
+    if (a !== 0 && (a >= 1e10 || (dec === 9 && a < 1e-9))) return sci();
+    let s;
+    if (dec === 9) { s = v.toFixed(Math.max(0, 10 - String(Math.floor(a)).length)); if (s.includes('.')) s = s.replace(/\.?0+$/, ''); }
+    else {
+      s = v.toFixed(dec);
+      if (s.replace(/[-.]/g, '').length > 10) s = v.toFixed(Math.max(0, 10 - String(Math.floor(a)).length));
+    }
+    if (/^-0\.?0*$/.test(s)) s = s.slice(1);
+    return commas(s);
+  }
+  function view() {
+    const o = {lab: '', val: '', star: false, ind: {sec, inv, bgn: M.tvm.BGN, cpt: false, enter: false, set: false, nav: !!ws, del: false}};
+    if (err) { o.val = err; return o; }
+    if (rst) { o.lab = 'RST'; o.val = '?'; return o; }
+    if (pend) o.ind.pend = pend.toUpperCase();
+    if (ws) {
+      const d = vars()[wi] || {};
+      o.lab = d.l || '';
+      o.ind.enter = !!d.set; o.ind.set = !!d.tog; o.ind.cpt = !!d.cpt; o.ind.del = ws === 'CF' || ws === 'DATA';
+      if (d.text && wsVar) o.val = d.text();
+      else if (entry != null) o.val = commas(entry);
+      else if (wsVar) { let g; try { g = d.get(); } catch (e) { g = NaN; } o.val = fmt(g, d.int); o.star = !!wstar[ws + ':' + d.l]; }
+      else o.val = fmt(M.x);
+      return o;
+    }
+    o.ind.cpt = cpt;
+    o.lab = lab === 'RST' ? 'RST' : lab; o.star = star;
+    o.val = entry != null ? commas(entry) : fmt(M.x);
+    return o;
+  }
+  return {press, view, state: () => M, ws: () => ws};
+}
+(function () {
+  const LSK = 'cfa.calc', LSU = 'cfa.calcui';
+  const rd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let tmr;
+  const c = makeBA(rd(LSK), m => { clearTimeout(tmr); tmr = setTimeout(() => wr(LSK, m), 250); });
+  const ui = Object.assign({min: false}, rd(LSU) || {});
+  const KEYS = [
+    ['cpt', 'CPT', 'QUIT', 'cp'], ['enter', 'ENTER', 'SET', 'fn'], ['up', '↑', 'DEL', 'fn'], ['down', '↓', 'INS', 'fn'], ['onoff', 'ON|OFF', '', 'fn'],
+    ['2nd', '2ND', '', 'sn'], ['cf', 'CF', '', 'fn'], ['npv', 'NPV', '', 'fn'], ['irr', 'IRR', '', 'fn'], ['back', '→', '', 'fn'],
+    ['N', 'N', 'xP/Y', 'tv'], ['IY', 'I/Y', 'P/Y', 'tv'], ['PV', 'PV', 'AMORT', 'tv'], ['PMT', 'PMT', 'BGN', 'tv'], ['FV', 'FV', 'CLR TVM', 'tv'],
+    ['pct', '%', '', 'op'], ['sqrt', '√x', '', 'op'], ['x2', 'x²', '', 'op'], ['rec', '1/x', '', 'op'], ['/', '÷', '', 'op'],
+    ['INV', 'INV', '', 'op'], ['lp', '(', '', 'op'], ['rp', ')', '', 'op'], ['pow', 'yˣ', '', 'op'], ['*', '×', 'x!', 'op'],
+    ['ln', 'LN', 'eˣ', 'op'], ['7', '7', 'DATA', 'dg'], ['8', '8', 'STAT', 'dg'], ['9', '9', '', 'dg'], ['-', '−', 'nPr', 'op'],
+    ['sto', 'STO', '', 'op'], ['4', '4', '', 'dg'], ['5', '5', 'Δ%', 'dg'], ['6', '6', '', 'dg'], ['+', '+', 'nCr', 'op'],
+    ['rcl', 'RCL', '', 'op'], ['1', '1', '', 'dg'], ['2', '2', 'ICONV', 'dg'], ['3', '3', '', 'dg'], ['=', '=', 'ANS', 'eq'],
+    ['ce', 'CE|C', 'CLR WORK', 'op'], ['0', '0', 'MEM', 'dg'], ['.', '.', 'FORMAT', 'dg'], ['neg', '+|−', 'RESET', 'dg']];
+  const ICO = {
+    min: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17.2h.01"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+  const HELP = `<p class="cnote">Клавиши и логика как у BA II Plus. Подписи над клавишами — функции через <b>2ND</b>. По умолчанию режим <b>Chn</b>, как у калькулятора с завода: 2 + 3 × 4 = 20.</p>
+<h5>Основное</h5><p><b>CE|C</b> — стереть ввод, второй раз — всё. <b>→</b> — стереть цифру. <b>2ND CE|C</b> (CLR WORK) — очистить открытый лист. <b>2ND CPT</b> (QUIT) — выйти из листа. <b>STO</b>/<b>RCL</b> + цифра — память 0–9. <b>2ND =</b> — последний ответ.</p>
+<h5>TVM</h5><p><b>2ND FV</b> — очистить TVM. Число + <b>N</b>, <b>I/Y</b>, <b>PV</b>, <b>PMT</b>, <b>FV</b>; затем <b>CPT</b> + искомая клавиша. Отток вводите со знаком минус (<b>+|−</b>).<br><b>2ND I/Y</b> — P/Y и C/Y (по умолчанию 1). <b>2ND PMT</b>, затем <b>2ND ENTER</b> — BGN/END. <b>2ND PV</b> — AMORT: P1, P2 → BAL, PRN, INT. <b>2ND N</b> — xP/Y.</p>
+<h5>Денежные потоки</h5><p><b>CF</b>, <b>2ND CE|C</b>, CF0 <b>ENTER</b> <b>↓</b> C01 <b>ENTER</b> <b>↓</b> F01 <b>ENTER</b> <b>↓</b> … Затем <b>NPV</b>: I <b>ENTER</b> <b>↓</b> <b>CPT</b>. <b>IRR</b> <b>CPT</b>. <b>2ND ↑</b>/<b>2ND ↓</b> — удалить/вставить поток.</p>
+<h5>Статистика</h5><p><b>2ND 7</b> (DATA), <b>2ND CE|C</b>, X01 <b>ENTER</b> <b>↓</b> Y01 <b>ENTER</b> <b>↓</b> … <b>2ND 8</b> (STAT): <b>2ND ENTER</b> меняет режим LIN, Ln, EXP, PWR, 1-V; <b>↓</b> — n, x̄, Sx, σx, ȳ, Sy, σy, a, b, r, X', Y', Σ. В режиме 1-V значение Y — частота.</p>
+<h5>Другие листы</h5><p><b>2ND 2</b> ICONV (NOM, EFF, C/Y; <b>CPT</b> на NOM или EFF). <b>2ND 5</b> Δ% (OLD, NEW, %CH, #PD). <b>2ND .</b> FORMAT: DEC (9 — без округления), <b>↓</b> <b>2ND ENTER</b> — Chn/AOS. <b>2ND 0</b> MEM. <b>2ND +|−</b> <b>ENTER</b> — RESET.</p>
+<h5>Функции</h5><p>n <b>2ND +</b> r <b>=</b> — nCr; <b>2ND −</b> — nPr; <b>2ND ×</b> — x!; <b>2ND LN</b> — eˣ; <b>INV yˣ</b> — корень степени x.</p>
+<h5>С клавиатуры компьютера</h5><p>Цифры, + − * / ( ) ^ %, Enter — «=» (в листе — ENTER), Backspace — →, Delete — CE|C, ↑ ↓ — по листу, Esc — закрыть.</p>
+<p class="cnote">Листов BOND, DEPR, BRKEVN, PROFIT и DATE нет.</p>`;
+  const el = document.createElement('div');
+  el.id = 'calc'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Финансовый калькулятор');
+  el.innerHTML = `<div class="chd"><button class="cttl" data-c="min">Калькулятор</button><button class="cib" data-c="help" aria-label="Подсказка">${ICO.help}</button><button class="cib cmn" data-c="min" aria-label="Свернуть">${ICO.min}</button><button class="cib" data-c="close" aria-label="Закрыть">${ICO.close}</button></div>
+<div class="cdisp" data-c="min"><div class="cind"></div><div class="crow"><span class="clab"></span><span class="cstar">*</span><span class="cnum" aria-live="polite"></span></div></div>
+<div class="ckeys">${KEYS.map(([k, m, s, cl]) => `<button class="ky ${cl}${s ? '' : ' n2'}" data-k="${k}" aria-label="${m}"><small>${s}</small><b>${m}</b></button>`).join('')}</div>
+<div class="chelp" hidden>${HELP}</div>`;
+  document.body.appendChild(el);
+  const $c = s => el.querySelector(s);
+  const wide = matchMedia('(min-width: 900px)');
+  function upd() {
+    const v = c.view(), i = v.ind;
+    $c('.clab').textContent = v.lab ? v.lab + '=' : '';
+    $c('.cstar').style.visibility = v.star ? 'visible' : 'hidden';
+    const n = $c('.cnum'); n.textContent = v.val;
+    n.classList.toggle('err', /^Error/.test(v.val)); n.classList.toggle('sm', v.val.length > 12);
+    $c('.cind').innerHTML = [i.sec && '2ND', i.inv && 'INV', i.pend, i.cpt && 'COMPUTE', i.enter && 'ENTER', i.set && 'SET', i.nav && '↑↓', i.del && 'DEL INS', i.bgn && 'BGN']
+      .filter(Boolean).map(t => `<span>${t}</span>`).join('');
+    el.classList.toggle('sec', !!i.sec);
+  }
+  function fit() {
+    const h = el.hidden || wide.matches ? 0 : el.offsetHeight;
+    document.documentElement.style.setProperty('--calch', h + 'px');
+  }
+  function syncBtn() { document.querySelectorAll('[data-a="calc"]').forEach(b => { b.classList.toggle('calcon', !el.hidden); b.setAttribute('aria-pressed', String(!el.hidden)); }); }
+  function setMin(m) { ui.min = m; wr(LSU, ui); el.classList.toggle('min', m); document.body.classList.toggle('calcmin', m); $c('.cmn').setAttribute('aria-label', m ? 'Развернуть' : 'Свернуть'); fit(); }
+  function open() { el.hidden = false; document.body.classList.add('calcon'); setMin(ui.min); upd(); fit(); syncBtn(); }
+  function close() { el.hidden = true; document.body.classList.remove('calcon', 'calcmin'); fit(); syncBtn(); }
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-k]');
+    if (k) { c.press(k.dataset.k); upd(); return; }
+    const a = e.target.closest('[data-c]'); if (!a) return;
+    if (a.dataset.c === 'close') close();
+    else if (a.dataset.c === 'min') { if (a.classList.contains('cdisp') && !ui.min) return; setMin(!ui.min); }
+    else if (a.dataset.c === 'help') { const h = $c('.chelp'), on = h.hidden; h.hidden = !on; $c('.ckeys').hidden = on; if (ui.min) setMin(false); fit(); }
+  });
+  addEventListener('keydown', e => {
+    if (el.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if (document.querySelector('#sheet.on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    const M = {'=': '=', 'Backspace': 'back', 'Delete': 'ce', '%': 'pct', '^': 'pow', '(': 'lp', ')': 'rp', '*': '*', '/': '/', '+': '+', '-': '-', '.': '.', ',': '.'};
+    let k = /^\d$/.test(e.key) ? e.key : M[e.key];
+    if (e.key === 'Enter') k = c.ws() ? 'enter' : '=';
+    if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && c.ws()) k = e.key === 'ArrowUp' ? 'up' : 'down';
+    if (!k) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    c.press(k); upd();
+  });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
+  wide.addEventListener && wide.addEventListener('change', fit);
+  new MutationObserver(() => { if (!el.hidden && !document.body.classList.contains('quiz')) close(); }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+  upd();
+  window.CALC = {open, close, toggle: () => (el.hidden ? open() : close()), isOpen: () => !el.hidden, press: k => { c.press(k); upd(); }, view: () => c.view()};
+})();
+</script>
+<!--/CALC-->
 
 <script>
 // Gate for the GitHub Pages build: site password -> account -> boot the app.
@@ -705,6 +1234,7 @@ function back() {
 }
 if (standalone) addEventListener('popstate', () => { if (hist.length) restore(); });
 const IC = {
+  calc:'<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7v3h-7zM8.6 13h.01M12 13h.01M15.4 13h.01M8.6 17h.01M12 17h.01M15.4 17h.01"/></svg>',
   back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg>',
@@ -837,6 +1367,7 @@ V.quiz = async () => {
   const exam = S.mode === 'exam' && !S.done;
   const mine = S.ans[S.idx], shown = !exam && (S.rev[S.idx] || S.done);
   const right = (S.mode === 'exam' ? '<span id="timer"></span>' : `<span id="timer" class="sub">${S.idx + 1}/${S.keys.length}</span>`) +
+    `<button class="ib ${window.CALC && CALC.isOpen() ? 'calcon' : ''}" data-a="calc" aria-label="Калькулятор">${IC.calc}</button>` +
     `<button class="ib ${isBm(k) ? 'on' : ''}" data-a="bmk" aria-label="В избранное">${IC.star}</button>`;
   setTop(S.title, {left: S.done ? 'back' : 'x', right});
   const dots = S.keys.map((kk, i) => {
@@ -1131,6 +1662,7 @@ const A = {
   quitok: () => { closeSheet(); clearInterval(tick); restore(h => h.stack.some(x => x.name === 'quiz' || x.name === 'results')); },
   review: el => { S.done = true; S.idx = +el.dataset.i; saveS(); go('quiz'); },
   redo: () => { const ks = S.keys.filter((k, i) => S.ans[i] !== QIDX[k].ans); startSession({title: 'Перерешать ошибки', keys: ks}); },
+  calc: () => { if (window.CALC) CALC.toggle(); },
   bmk: () => { const k = S.keys[S.idx]; P.bm[k] = {on: !isBm(k), t: Date.now()}; saveP(); toast(isBm(k) ? 'Добавлено в избранное' : 'Убрано из избранного'); render(); },
   qnote: () => { const k = S.keys[S.idx], m = KMOD[k], q = QIDX[k]; go('note', {s: m.subj, n: m.n, sec: q && q.ns != null ? q.ns : null}); },
   exs: el => { const s = el.dataset.s; EX.subs = EX.subs.includes(s) ? EX.subs.filter(x => x !== s) : [...EX.subs, s]; if (!EX.subs.length) EX.subs = [s]; LS.set('cfa.exs', EX); render(); },
